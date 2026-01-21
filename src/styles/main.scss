@@ -1,0 +1,453 @@
+// =============================================================================
+// DOT IT Cloud Management System - Main Stylesheet (Modern Sass Modules)
+// =============================================================================
+
+// Import Bootstrap CSS is handled in main.tsx via:
+// import 'bootstrap/dist/css/bootstrap.min.css'
+
+// Modern Sass Module System - Using @use and @forward
+// This replaces all deprecated @import statements
+
+// Import theme system FIRST (must be before any other styles)
+@use 'themes';
+
+// Forward core modules for re-export (makes them available to parent stylesheets)
+@forward 'variables';
+@forward 'mixins';
+
+// Use modules for this file
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Import Bootstrap customizations (using @use internally)
+@use 'bootstrap-custom';
+
+// Import all feature/component modules
+@use 'utilities';
+@use 'components';
+@use 'layouts';
+@use 'dashboard';
+@use 'profile'; // Added profile styles import
+@use 'projects';
+@use 'tasks';
+@use 'invoices';
+@use 'roles';
+@use 'leads';
+@use 'team';
+@use 'chat';
+@use 'files';
+@use 'notifications';
+@use 'reports';
+@use 'exports';
+@use 'tracking';
+@use 'client';
+@use 'search';
+// @use 'settings';
+@use 'system';
+@use 'activity';
+@use 'error-boundaries';
+@use 'animations';
+@use 'accessibility';
+
+// -----------------------------------------------------------------------------
+// Global Styles - Gemini Theme
+// -----------------------------------------------------------------------------
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 300ms ease-in-out, color 300ms ease-in-out;
+}
+
+// -----------------------------------------------------------------------------
+// Modern Minimal Scrollbars
+// -----------------------------------------------------------------------------
+
+// Global scrollbar styles - thin and elegant
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+}
+
+// Webkit scrollbar styles (Chrome, Safari, Edge)
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+}
+
+// Hide scrollbar by default, show on hover (for containers)
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// Thin scrollbar variant
+.scrollbar-thin {
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+  }
+}
+
+// Auto-hide scrollbar - shows only on hover
+.scrollbar-auto-hide {
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    transition: background 0.2s ease;
+  }
+
+  &:hover::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Dark theme scrollbar (for dark backgrounds)
+.scrollbar-dark,
+.sidebar,
+.modal-backdrop-custom {
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+  }
+}
+
+// Modal and form scrollbars - more subtle
+.modal-custom,
+.modal-body-custom,
+.form-modal,
+.slide-panel,
+.slide-panel-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 8px 0;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+// Textarea scrollbars
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.18);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Typography Reset
+// -----------------------------------------------------------------------------
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: $spacer-4;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $text-primary;
+}
+
+h1 {
+  font-size: $font-size-4xl;
+}
+
+h2 {
+  font-size: $font-size-3xl;
+}
+
+h3 {
+  font-size: $font-size-2xl;
+}
+
+h4 {
+  font-size: $font-size-xl;
+}
+
+h5 {
+  font-size: $font-size-lg;
+}
+
+h6 {
+  font-size: $font-size-base;
+}
+
+// Gradient heading option
+.heading-gradient {
+  @include gradient-text;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: $spacer-4;
+}
+
+// -----------------------------------------------------------------------------
+// Links - Gemini Style with Gradient Underline
+// -----------------------------------------------------------------------------
+
+a {
+  color: $primary-blue;
+  text-decoration: none;
+  transition: color 300ms ease;
+  position: relative;
+
+  &:hover {
+    color: $purple-accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary-blue;
+    outline-offset: 2px;
+  }
+
+  // Exclude sidebar navigation items from global link styles
+  &.nav-item {
+    color: inherit;
+
+    &:hover {
+      color: inherit;
+    }
+  }
+}
+
+// Gradient underline link
+.link-gradient {
+  @include gradient-underline;
+}
+
+// -----------------------------------------------------------------------------
+// Lists
+// -----------------------------------------------------------------------------
+
+ul,
+ol {
+  margin-top: 0;
+  margin-bottom: $spacer-4;
+  padding-left: $spacer-6;
+}
+
+li {
+  margin-bottom: $spacer-2;
+}
+
+// -----------------------------------------------------------------------------
+// Images
+// -----------------------------------------------------------------------------
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+// -----------------------------------------------------------------------------
+// Code
+// -----------------------------------------------------------------------------
+
+code,
+pre {
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+}
+
+code {
+  padding: $spacer-1 $spacer-2;
+  background: linear-gradient(135deg, rgba($purple-accent, 0.1), rgba($primary-blue, 0.1));
+  border-radius: $border-radius-sm;
+  color: $purple-accent;
+}
+
+pre {
+  padding: $spacer-4;
+  background: $gray-900;
+  border-radius: $border-radius-lg;
+  color: $gray-100;
+  overflow-x: auto;
+
+  code {
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Tables
+// -----------------------------------------------------------------------------
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+// -----------------------------------------------------------------------------
+// Forms
+// -----------------------------------------------------------------------------
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+// -----------------------------------------------------------------------------
+// Selection - Gemini Colors
+// -----------------------------------------------------------------------------
+
+::selection {
+  background-color: rgba($purple-accent, 0.25);
+  color: $text-primary;
+}
+
+// -----------------------------------------------------------------------------
+// Focus Visible
+// -----------------------------------------------------------------------------
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid $primary-blue;
+  outline-offset: 2px;
+}
+
+// -----------------------------------------------------------------------------
+// Utility Classes - Gemini Style
+// -----------------------------------------------------------------------------
+
+.text-gradient {
+  @include gradient-text;
+}
+
+.bg-gradient {
+  background: $gradient-bg;
+}
+
+.bg-gradient-subtle {
+  background: linear-gradient(135deg,
+      rgba($primary-blue, 0.05) 0%,
+      rgba($purple-accent, 0.08) 50%,
+      rgba($pink-gradient-start, 0.05) 100%);
+}
+
+.border-gradient {
+  border: 2px solid transparent;
+  background: linear-gradient($white, $white) padding-box,
+    $gradient-full border-box;
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba($purple-accent, 0.6);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba($primary-blue, 0.6);
+}
+
+// -----------------------------------------------------------------------------
+// Print Styles
+// -----------------------------------------------------------------------------
+
+@media print {
+
+  .sidebar,
+  .navbar-custom,
+  .no-print {
+    display: none !important;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+  }
+
+  .page-content {
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,245 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'team' as t; // Import team specifically if we need to share mixins, but likely better to redefine local mixin or use shared one if available. 
+// However, team.scss defines a local mixin `hard-glass`. 
+// To be safe and modular, I will redefine the variables/mixin locally or better yet, assume variables are global if imported in App, 
+// but wait, variables are CSS vars so they are global. The mixin needs to be here.
+
+// Reusing variables from root (defined in team.scss or themes.scss - assuming global availability of --glass-bg etc since team.scss defines them on :root)
+// If they are only in team.scss, I should copy the definitions to be safe or ensure team.scss is loaded. 
+// Ideally these should be in a shared `glass.scss`. For now, I will redefine the mixin.
+
+@mixin hard-glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--glass-radius);
+}
+
+.user-detail-page {
+    padding: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease;
+
+    @media (max-width: 768px) {
+        padding: 20px 16px;
+    }
+}
+
+// =============================================================================
+// Header Section
+// =============================================================================
+
+.user-detail-header {
+    @include hard-glass;
+    padding: 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin-bottom: 32px;
+    position: relative;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+        padding: 24px 20px;
+    }
+}
+
+.user-detail-avatar {
+    flex-shrink: 0;
+
+    .user-detail-avatar-img,
+    .user-detail-avatar-placeholder {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .user-detail-avatar-placeholder {
+        background: linear-gradient(135deg, var(--theme-primary), #4f46e5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 32px;
+        font-weight: 700;
+    }
+}
+
+.user-detail-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.user-detail-name {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--theme-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+        justify-content: center;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+.user-detail-email {
+    margin: 0;
+    font-size: 16px;
+    color: var(--theme-text-secondary);
+}
+
+.user-detail-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+        justify-content: center;
+        gap: 16px;
+    }
+}
+
+.user-detail-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--theme-text-muted);
+    font-size: 14px;
+    
+    svg {
+        opacity: 0.7;
+    }
+}
+
+.user-detail-actions {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        justify-content: center;
+        margin-top: 8px;
+    }
+    
+    // Adjust button spacing/wrapping on mobile if needed
+    flex-wrap: wrap;
+}
+
+// =============================================================================
+// Content Sections (Tasks & Projects)
+// =============================================================================
+
+.user-detail-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.user-detail-section {
+    @include hard-glass;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 300px;
+}
+
+.user-detail-section-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--theme-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    svg {
+        color: var(--theme-primary);
+    }
+}
+
+.user-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.user-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.03); // Very subtle inner fill
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); // Smoother transition
+    cursor: pointer;
+    user-select: none; // Prevent text selection on click actions
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(4px);
+        border-color: rgba(99, 102, 241, 0.3); // Subtle primary tint border
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); // Soft lift
+        
+        [data-theme="dark"] & { 
+            background: rgba(255, 255, 255, 0.05); 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+    }
+    
+    &:active {
+        transform: translateX(4px) scale(0.98); // Click feedback
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--theme-primary);
+        outline-offset: 2px;
+    }
+}
+
+.user-detail-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-detail-item-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--theme-text-primary);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-detail-item-meta {
+    font-size: 12px;
+    color: var(--theme-text-muted);
+}

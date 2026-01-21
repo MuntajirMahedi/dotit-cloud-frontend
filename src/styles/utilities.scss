@@ -1,0 +1,563 @@
+// =============================================================================
+// DOT IT Cloud Management System - Utility Classes
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// -----------------------------------------------------------------------------
+// Text Utilities
+// -----------------------------------------------------------------------------
+
+.text-truncate {
+  @include text-truncate;
+}
+
+.text-clamp-2 {
+  @include text-clamp(2);
+}
+
+.text-clamp-3 {
+  @include text-clamp(3);
+}
+
+.text-primary-color {
+  color: $primary !important;
+}
+
+.text-muted-color {
+  color: $text-muted !important;
+}
+
+// -----------------------------------------------------------------------------
+// Flexbox Utilities
+// -----------------------------------------------------------------------------
+
+.flex-center {
+  @include flex-center;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.flex-start {
+  @include flex-start;
+}
+
+.flex-end {
+  @include flex-end;
+}
+
+.flex-column {
+  @include flex-column;
+}
+
+.flex-column-center {
+  @include flex-column-center;
+}
+
+// -----------------------------------------------------------------------------
+// Spacing Utilities
+// -----------------------------------------------------------------------------
+
+.gap-1 {
+  gap: $spacer-1;
+}
+
+.gap-2 {
+  gap: $spacer-2;
+}
+
+.gap-3 {
+  gap: $spacer-3;
+}
+
+.gap-4 {
+  gap: $spacer-4;
+}
+
+.gap-5 {
+  gap: $spacer-5;
+}
+
+.gap-6 {
+  gap: $spacer-6;
+}
+
+// -----------------------------------------------------------------------------
+// Border Radius Utilities
+// -----------------------------------------------------------------------------
+
+.rounded-sm {
+  border-radius: $border-radius-sm;
+}
+
+.rounded-md {
+  border-radius: $border-radius-md;
+}
+
+.rounded-lg {
+  border-radius: $border-radius-lg;
+}
+
+.rounded-xl {
+  border-radius: $border-radius-xl;
+}
+
+.rounded-full {
+  border-radius: $border-radius-full;
+}
+
+// -----------------------------------------------------------------------------
+// Shadow Utilities
+// -----------------------------------------------------------------------------
+
+.shadow-sm {
+  box-shadow: $shadow-sm;
+}
+
+.shadow-md {
+  box-shadow: $shadow-md;
+}
+
+.shadow-lg {
+  box-shadow: $shadow-lg;
+}
+
+.shadow-xl {
+  box-shadow: $shadow-xl;
+}
+
+.shadow-none {
+  box-shadow: none;
+}
+
+// -----------------------------------------------------------------------------
+// Cursor Utilities
+// -----------------------------------------------------------------------------
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
+.cursor-grab {
+  cursor: grab;
+}
+
+.cursor-grabbing {
+  cursor: grabbing;
+}
+
+// -----------------------------------------------------------------------------
+// Transition Utilities
+// -----------------------------------------------------------------------------
+
+.transition-fast {
+  transition: all $transition-fast;
+}
+
+.transition-base {
+  transition: all $transition-base;
+}
+
+.transition-slow {
+  transition: all $transition-slow;
+}
+
+// -----------------------------------------------------------------------------
+// Hover Utilities
+// -----------------------------------------------------------------------------
+
+.hover-lift {
+  transition: transform $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.hover-scale {
+  transition: transform $transition-fast;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+.hover-opacity {
+  transition: opacity $transition-fast;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Scrollbar Utilities
+// -----------------------------------------------------------------------------
+
+.custom-scrollbar {
+  @include custom-scrollbar;
+}
+
+.custom-scrollbar-thin {
+  @include custom-scrollbar(4px);
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Accessibility Utilities
+// @validates Requirements 25.1, 25.2
+// -----------------------------------------------------------------------------
+
+.sr-only {
+  @include sr-only;
+}
+
+.focus-ring {
+  @include focus-ring;
+}
+
+.focus-ring-enhanced {
+  @include focus-ring-enhanced;
+}
+
+.focus-ring-light {
+  @include focus-ring-light;
+}
+
+.focus-ring-input {
+  @include focus-ring-input;
+}
+
+.focus-ring-card {
+  @include focus-ring-card;
+}
+
+.touch-target {
+  @include touch-target;
+}
+
+// -----------------------------------------------------------------------------
+// Skeleton Loading
+// -----------------------------------------------------------------------------
+
+.skeleton {
+  @include skeleton;
+}
+
+.skeleton-text {
+  @include skeleton;
+  height: 1em;
+  width: 100%;
+}
+
+.skeleton-circle {
+  @include skeleton;
+  border-radius: $border-radius-full;
+}
+
+.skeleton-card {
+  @include skeleton;
+  height: 200px;
+  width: 100%;
+}
+
+// -----------------------------------------------------------------------------
+// Status Badge Colors
+// -----------------------------------------------------------------------------
+
+.badge-todo {
+  background-color: $status-todo;
+  color: $white;
+}
+
+.badge-in-progress {
+  background-color: $status-in-progress;
+  color: $white;
+}
+
+.badge-review {
+  background-color: $status-review;
+  color: $white;
+}
+
+.badge-completed {
+  background-color: $status-completed;
+  color: $white;
+}
+
+.badge-on-hold {
+  background-color: $status-on-hold;
+  color: $white;
+}
+
+// Priority Badges
+.badge-priority-low {
+  background-color: rgba($priority-low, 0.1);
+  color: $priority-low;
+}
+
+.badge-priority-medium {
+  background-color: rgba($priority-medium, 0.1);
+  color: $priority-medium;
+}
+
+.badge-priority-high {
+  background-color: rgba($priority-high, 0.1);
+  color: $priority-high;
+}
+
+// Invoice Status Badges
+.badge-draft {
+  background-color: $invoice-draft;
+  color: $white;
+}
+
+.badge-sent {
+  background-color: $invoice-sent;
+  color: $white;
+}
+
+.badge-paid {
+  background-color: $invoice-paid;
+  color: $white;
+}
+
+.badge-overdue {
+  background-color: $invoice-overdue;
+  color: $white;
+}
+
+// Lead Status Badges
+.badge-new {
+  background-color: $lead-new;
+  color: $white;
+}
+
+.badge-contacted {
+  background-color: $lead-contacted;
+  color: $white;
+}
+
+.badge-qualified {
+  background-color: $lead-qualified;
+  color: $white;
+}
+
+.badge-converted {
+  background-color: $lead-converted;
+  color: $white;
+}
+
+.badge-lost {
+  background-color: $lead-lost;
+  color: $white;
+}
+
+// -----------------------------------------------------------------------------
+// Z-Index Utilities
+// -----------------------------------------------------------------------------
+
+.z-dropdown {
+  z-index: $z-dropdown;
+}
+
+.z-sticky {
+  z-index: $z-sticky;
+}
+
+.z-fixed {
+  z-index: $z-fixed;
+}
+
+.z-modal-backdrop {
+  z-index: $z-modal-backdrop;
+}
+
+.z-modal {
+  z-index: $z-modal;
+}
+
+.z-popover {
+  z-index: $z-popover;
+}
+
+.z-tooltip {
+  z-index: $z-tooltip;
+}
+
+.z-toast {
+  z-index: $z-toast;
+}
+
+// -----------------------------------------------------------------------------
+// Responsive Utilities
+// -----------------------------------------------------------------------------
+
+.hide-mobile {
+  @include sm-down {
+    display: none !important;
+  }
+}
+
+.show-mobile {
+  display: none !important;
+
+  @include sm-down {
+    display: block !important;
+  }
+}
+
+.hide-tablet {
+  @include md-down {
+    display: none !important;
+  }
+}
+
+.show-tablet {
+  display: none !important;
+
+  @include md-down {
+    display: block !important;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Overflow Utilities
+// -----------------------------------------------------------------------------
+
+.overflow-auto {
+  overflow: auto;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-visible {
+  overflow: visible;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
+
+.overflow-y-hidden {
+  overflow-y: hidden;
+}
+
+// -----------------------------------------------------------------------------
+// Position Utilities
+// -----------------------------------------------------------------------------
+
+.absolute-fill {
+  @include absolute-fill;
+}
+
+.absolute-center {
+  @include absolute-center;
+}
+
+// -----------------------------------------------------------------------------
+// Responsive Grid & Flex Utilities
+// -----------------------------------------------------------------------------
+
+// Responsive grid templates
+.grid-cols-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.grid-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  
+  @include md-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  
+  @include md-down {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include sm-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-cols-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  
+  @include lg-down {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include sm-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Responsive flex direction
+.flex-responsive {
+  display: flex;
+  
+  @include md-down {
+    flex-direction: column;
+  }
+}
+
+// Full width on mobile
+.w-full-mobile {
+  @include sm-down {
+    width: 100% !important;
+  }
+}
+
+// Stack on mobile
+.stack-mobile {
+  @include sm-down {
+    flex-direction: column !important;
+  }
+}
+
+// Responsive text alignment
+.text-center-mobile {
+  @include sm-down {
+    text-align: center !important;
+  }
+}
+
+// Responsive padding reductions
+.p-sm-mobile {
+  @include sm-down {
+    padding: $spacer-3 !important;
+  }
+}

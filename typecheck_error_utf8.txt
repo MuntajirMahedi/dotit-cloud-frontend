@@ -1,0 +1,7 @@
+﻿
+> dotit-cloud-frontend@0.0.0 typecheck
+> tsc --noEmit
+
+src/components/chat/MessageItem.tsx(46,7): error TS1128: Declaration or statement expected.
+src/components/chat/MessageItem.tsx(47,3): error TS1128: Declaration or statement expected.
+src/components/chat/MessageItem.tsx(231,1): error TS1128: Declaration or statement expected.

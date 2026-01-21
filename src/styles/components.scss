@@ -1,0 +1,2112 @@
+// =============================================================================
+// DOT IT Cloud - Component Styles (Modern 2025 Design)
+// =============================================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// -----------------------------------------------------------------------------
+// Glassmorphism Utilities - Global Glass Design System
+// -----------------------------------------------------------------------------
+
+// Base glass effect
+.glass {
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--theme-glass-border);
+}
+
+// Glass panel (cards, containers)
+.glass-panel {
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -10px var(--theme-shadow-color);
+}
+
+// Glass card with hover
+.glass-card {
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -10px var(--theme-shadow-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    border-color: var(--theme-glass-hover-border);
+    transform: translateY(-2px);
+    box-shadow: 
+      0 20px 40px -15px var(--theme-shadow-color),
+      0 0 20px -5px var(--theme-glass-hover-border);
+  }
+}
+
+// Glass button
+.glass-button {
+  background: var(--theme-input-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 12px;
+  color: var(--theme-text-primary);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    background: var(--theme-input-focus-bg);
+    border-color: var(--theme-glass-hover-border);
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// Glass dropdown
+.glass-dropdown {
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 12px;
+  box-shadow: 
+    0 20px 40px -10px var(--theme-shadow-color),
+    0 0 0 1px var(--theme-glass-border);
+  
+  .dropdown-item {
+    color: var(--theme-text-secondary);
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: var(--theme-input-bg);
+      color: var(--theme-text-primary);
+    }
+    
+    &.active {
+      background: var(--theme-input-focus-bg);
+      color: var(--theme-text-primary);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Button Components - Clean & Professional
+// -----------------------------------------------------------------------------
+
+.btn-custom {
+  @include button-base;
+}
+
+.btn-primary-custom {
+  @include button-base;
+  background: #6366f1;
+  color: $white;
+  border: none;
+
+  &:hover:not(:disabled) {
+    background: #4f46e5;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.btn-secondary-custom {
+  @include button-base;
+  background: #8b5cf6;
+  color: $white;
+  border: none;
+
+  &:hover:not(:disabled) {
+    background: #7c3aed;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
+  }
+}
+
+.btn-success-custom {
+  @include button-base;
+  @include button-variant($success, $white, $success-dark);
+}
+
+.btn-danger-custom {
+  @include button-base;
+  @include button-variant($danger, $white, $danger-dark);
+}
+
+.btn-ghost {
+  @include button-base;
+  background: transparent;
+  color: $text-primary;
+  border: 1px solid transparent;
+
+  &:hover:not(:disabled) {
+    background: #f3f4f6;
+    color: #374151;
+  }
+}
+
+.btn-outline-custom {
+  @include button-base;
+  background: transparent;
+  color: #6366f1;
+  border: 1px solid #e5e7eb;
+
+  &:hover:not(:disabled) {
+    background: #6366f1;
+    color: $white;
+    border-color: #6366f1;
+  }
+}
+
+.btn-gradient {
+  @include button-base;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: $white;
+  border: none;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-icon {
+  @include button-base;
+  @include touch-target;
+  padding: $spacer-2;
+  border-radius: $border-radius;
+  background: transparent;
+  color: $text-secondary;
+
+  &:hover:not(:disabled) {
+    background: #f3f4f6;
+    color: #374151;
+  }
+}
+
+.btn-spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+.btn-tooltip-wrapper {
+  display: inline-block;
+  cursor: not-allowed;
+
+  button {
+    pointer-events: none;
+  }
+}
+
+.btn-sm {
+  padding: $spacer-1 $spacer-2;
+  font-size: $font-size-xs;
+}
+
+.btn-lg {
+  padding: $spacer-3 $spacer-6;
+  font-size: $font-size-base;
+}
+
+// -----------------------------------------------------------------------------
+// Card Components - Clean with subtle shadows
+// -----------------------------------------------------------------------------
+
+.card-custom {
+  @include card-base;
+  padding: $spacer-4;
+}
+
+.card-hover {
+  @include card-base;
+  @include card-hover;
+  padding: $spacer-4;
+}
+
+.card-clickable {
+  @include card-base;
+  @include card-hover;
+  padding: $spacer-4;
+  cursor: pointer;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.card-gradient {
+  @include card-base;
+  padding: $spacer-4;
+}
+
+.card-header-custom {
+  @include flex-between;
+  padding-bottom: $spacer-4;
+  margin-bottom: $spacer-4;
+  border-bottom: 1px solid $border-color;
+}
+
+.card-title-custom {
+  @include heading-style;
+  font-size: $font-size-lg;
+  margin: 0;
+}
+
+.card-title-gradient {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// -----------------------------------------------------------------------------
+// Form Components - Gemini Style with Gradient Focus
+// -----------------------------------------------------------------------------
+
+.form-input {
+  @include input-base;
+}
+
+.form-input-gradient {
+  @include input-base;
+
+  &:focus {
+    border-color: transparent;
+    background: linear-gradient($white, $white) padding-box,
+      $gradient-full border-box;
+    border: 2px solid transparent;
+    box-shadow: 0 0 20px rgba($purple-accent, 0.2);
+  }
+}
+
+.form-input-error {
+  @include input-base;
+  @include input-error;
+}
+
+.form-label-custom {
+  display: block;
+  margin-bottom: $spacer-1;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+}
+
+.form-error-message {
+  margin-top: $spacer-1;
+  font-size: $font-size-xs;
+  color: $danger;
+}
+
+.form-helper-text {
+  margin-top: $spacer-1;
+  font-size: $font-size-xs;
+  color: $text-muted;
+}
+
+.form-group {
+  margin-bottom: $spacer-4;
+}
+
+// -----------------------------------------------------------------------------
+// Avatar Components
+// -----------------------------------------------------------------------------
+
+.avatar {
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  border-radius: $border-radius-full;
+  background: $gradient-primary;
+  color: $white;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-sm;
+  overflow: hidden;
+  transition: all 300ms ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:hover {
+    box-shadow: 0 0 15px rgba($purple-accent, 0.4);
+    transform: scale(1.05);
+  }
+}
+
+.avatar-sm {
+  width: 32px;
+  height: 32px;
+  font-size: $font-size-xs;
+}
+
+.avatar-lg {
+  width: 56px;
+  height: 56px;
+  font-size: $font-size-lg;
+}
+
+.avatar-xl {
+  width: 80px;
+  height: 80px;
+  font-size: $font-size-2xl;
+}
+
+.avatar-group {
+  display: flex;
+
+  .avatar {
+    border: 2px solid $white;
+    margin-left: -8px;
+    transition: transform 300ms ease, z-index 0s;
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    &:hover {
+      transform: scale(1.15);
+      z-index: 1;
+      box-shadow: 0 0 15px rgba($purple-accent, 0.5);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Badge Components - Gemini Colors
+// -----------------------------------------------------------------------------
+
+.badge-custom {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacer-1 $spacer-2;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  border-radius: $border-radius-full;
+  line-height: 1;
+  transition: all 300ms ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px currentColor;
+  }
+}
+
+.badge-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacer-1;
+
+  &::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: $border-radius-full;
+    background-color: currentColor;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+}
+
+.badge-default {
+  background: $gray-100;
+  color: $text-secondary;
+}
+
+.badge-primary {
+  // Owner / Qualified
+  background: rgba(139, 92, 246, 0.15); // Purple Accent
+  color: #8b5cf6;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.badge-success {
+  // Active / Completed / Converted
+  background: rgba(16, 185, 129, 0.15); // Soft Green
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-warning {
+  // Pending / Review / Contacted
+  background: rgba(245, 158, 11, 0.15); // Amber
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-danger {
+  // Blocked / Overdue / Lost
+  background: rgba(239, 68, 68, 0.15); // Red
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-info {
+  // In Progress / New / Sent
+  background: rgba(59, 130, 246, 0.15); // Blue
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badge-secondary {
+  // Inactive / Draft / Archived / To Do
+  background: rgba(148, 163, 184, 0.15); // Muted Gray
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.badge-gradient {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: $white;
+  border: none;
+}
+
+.badge-sm {
+  padding: 2px $spacer-1;
+  font-size: 10px;
+}
+
+.priority-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: $border-radius-full;
+
+  &.priority-low {
+    background: $priority-low;
+  }
+
+  &.priority-medium {
+    background: $priority-medium;
+  }
+
+  &.priority-high {
+    background: $priority-high;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Empty State Components
+// -----------------------------------------------------------------------------
+
+.empty-state {
+  @include flex-column-center;
+  padding: $spacer-12 $spacer-4;
+  text-align: center;
+
+  &.empty-state-sm {
+    padding: $spacer-6 $spacer-4;
+
+    .empty-state-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: $spacer-3;
+    }
+
+    .empty-state-title {
+      font-size: $font-size-base;
+    }
+
+    .empty-state-description {
+      font-size: $font-size-xs;
+    }
+  }
+
+  &.empty-state-lg {
+    padding: $spacer-16 $spacer-4;
+
+    .empty-state-icon {
+      width: 100px;
+      height: 100px;
+      margin-bottom: $spacer-6;
+    }
+
+    .empty-state-title {
+      font-size: $font-size-xl;
+    }
+  }
+
+  .empty-state-icon {
+    @include flex-center;
+    width: 80px;
+    height: 80px;
+    margin-bottom: $spacer-4;
+    border-radius: $border-radius-full;
+    background: linear-gradient(135deg, rgba($purple-accent, 0.1), rgba($primary-blue, 0.1));
+    color: $purple-accent;
+  }
+
+  .empty-state-title {
+    @include heading-style;
+    font-size: $font-size-lg;
+    margin-bottom: $spacer-2;
+  }
+
+  .empty-state-description {
+    color: $text-secondary;
+    margin-bottom: $spacer-4;
+    max-width: 400px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Loading Components - Gemini Morphing Style
+// -----------------------------------------------------------------------------
+
+.loading-spinner {
+  @include flex-center;
+
+  .spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid transparent;
+    border-top-color: $primary-blue;
+    border-right-color: $purple-accent;
+    border-radius: $border-radius-full;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+.loading-morph-container {
+  @include flex-center;
+
+  .loading-morph {
+    width: 40px;
+    height: 40px;
+    animation: morph-shape 2s ease-in-out infinite, color-cycle 4s ease-in-out infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes morph-shape {
+
+  0%,
+  100% {
+    border-radius: 50%;
+    transform: rotate(0deg) scale(1);
+  }
+
+  25% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    transform: rotate(90deg) scale(1.1);
+  }
+
+  50% {
+    border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
+    transform: rotate(180deg) scale(1);
+  }
+
+  75% {
+    border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+    transform: rotate(270deg) scale(1.1);
+  }
+}
+
+@keyframes color-cycle {
+  0% {
+    background: $primary-blue;
+  }
+
+  25% {
+    background: $purple-accent;
+  }
+
+  50% {
+    background: $pink-gradient-start;
+  }
+
+  75% {
+    background: $light-blue;
+  }
+
+  100% {
+    background: $primary-blue;
+  }
+}
+
+.loading-overlay {
+  @include absolute-fill;
+  @include flex-center;
+  background: rgba($white, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: $z-modal;
+}
+
+.loading-overlay-container {
+  position: relative;
+}
+
+// -----------------------------------------------------------------------------
+// Skeleton Components - Gradient Shimmer
+// -----------------------------------------------------------------------------
+
+.skeleton {
+  @include skeleton;
+}
+
+.skeleton-text {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-2;
+}
+
+.skeleton-line {
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.skeleton-card {
+  @include card-base;
+  overflow: hidden;
+}
+
+.skeleton-card-image {
+  border-radius: 0;
+}
+
+.skeleton-card-content {
+  padding: $spacer-4;
+}
+
+.skeleton-card-header {
+  @include flex-start;
+  gap: $spacer-3;
+  margin-bottom: $spacer-3;
+}
+
+.skeleton-card-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-1;
+}
+
+.skeleton-card-title {
+  margin-bottom: $spacer-3;
+}
+
+.skeleton-table {
+  @include card-base;
+  overflow: hidden;
+}
+
+.skeleton-table-header {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: $spacer-4;
+  padding: $spacer-3 $spacer-4;
+  background: $gray-50;
+  border-bottom: 1px solid $border-color;
+}
+
+.skeleton-table-body {
+  padding: $spacer-2 0;
+}
+
+.skeleton-table-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: $spacer-4;
+  padding: $spacer-3 $spacer-4;
+  border-bottom: 1px solid $border-color;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.skeleton-list-item {
+  @include flex-start;
+  gap: $spacer-3;
+  padding: $spacer-3 0;
+  border-bottom: 1px solid $border-color;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.skeleton-list-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-2;
+}
+
+// -----------------------------------------------------------------------------
+// Toast Components - Gemini Style
+// -----------------------------------------------------------------------------
+
+.toast-container {
+  position: fixed;
+  top: $spacer-4;
+  right: $spacer-4;
+  z-index: $z-toast;
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-2;
+}
+
+.toast-custom {
+  @include flex-start;
+  gap: $spacer-3;
+  padding: $spacer-3 $spacer-4;
+  background: rgba($white, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-lg, 0 0 20px rgba($purple-accent, 0.1);
+  min-width: 300px;
+  max-width: 400px;
+  animation: toast-slide-in 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  &.toast-success {
+    border-left: 4px solid $success;
+  }
+
+  &.toast-error {
+    border-left: 4px solid $danger;
+  }
+
+  &.toast-warning {
+    border-left: 4px solid $warning;
+  }
+
+  &.toast-info {
+    border-left: 4px solid $info;
+  }
+}
+
+.toast-icon {
+  flex-shrink: 0;
+
+  &.success {
+    color: $success;
+  }
+
+  &.error {
+    color: $danger;
+  }
+
+  &.warning {
+    color: $warning;
+  }
+
+  &.info {
+    color: $info;
+  }
+}
+
+.toast-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-title {
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  color: $text-primary;
+  margin-bottom: $spacer-1;
+}
+
+.toast-message {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.toast-action {
+  @include button-base;
+  padding: $spacer-1 0;
+  margin-top: $spacer-2;
+  font-size: $font-size-xs;
+  color: $primary-blue;
+  background: transparent;
+  border: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.toast-close {
+  @include button-base;
+  padding: $spacer-1;
+  background: transparent;
+  border: none;
+  color: $text-muted;
+  flex-shrink: 0;
+
+  &:hover {
+    color: $text-primary;
+    background: $gray-100;
+    border-radius: $border-radius;
+  }
+}
+
+@keyframes toast-slide-in {
+  from {
+    transform: translateX(100%) scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+// Modal Components - Gemini Bouncy Spring Animation
+// -----------------------------------------------------------------------------
+
+.modal-backdrop-custom {
+  @include absolute-fill;
+  position: fixed;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: $z-modal-backdrop;
+  animation: backdrop-fade-in 200ms ease;
+
+  &.mobile-fullscreen {
+    background: transparent;
+    backdrop-filter: none;
+  }
+}
+
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+
+  to {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+  }
+}
+
+.modal-custom {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  // Glassmorphism with theme support
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: $border-radius-2xl;
+  box-shadow: 
+    0 25px 50px -12px var(--theme-shadow-color),
+    0 0 0 1px var(--theme-glass-border);
+  z-index: $z-modal;
+  max-height: 90vh;
+  overflow: hidden; // Header/footer stay fixed, body scrolls
+  display: flex;
+  flex-direction: column;
+  animation: modal-bounce-in 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  // Gradient border effect
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: $gradient-full;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &.modal-sm {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  &.modal-md {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  &.modal-lg {
+    width: 100%;
+    max-width: 800px;
+  }
+
+  &.modal-xl {
+    width: 100%;
+    max-width: 1140px;
+  }
+
+  &.modal-full {
+    width: 100%;
+    max-width: calc(100vw - #{$spacer-8});
+    max-height: calc(100vh - #{$spacer-8});
+  }
+
+  // Responsive modal sizing
+  @include md-down {
+    max-width: calc(100vw - #{$spacer-6});
+    max-height: calc(100vh - #{$spacer-6});
+    
+    &.modal-lg, &.modal-xl {
+      max-width: calc(100vw - #{$spacer-4});
+    }
+  }
+
+  @include sm-down {
+    max-width: calc(100vw - #{$spacer-4});
+    max-height: calc(100vh - #{$spacer-4});
+    border-radius: $border-radius-lg;
+    
+    // All modals become more compact on mobile
+    &.modal-sm, &.modal-md, &.modal-lg, &.modal-xl {
+      max-width: calc(100vw - #{$spacer-4});
+    }
+  }
+
+  &.mobile-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    border-radius: 0;
+    max-height: 100vh;
+    max-width: none !important;
+    width: 100%;
+    height: 100%;
+    animation: modal-slide-up 300ms ease;
+    display: flex;
+    flex-direction: column;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  @include sm-down {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    border-radius: 0;
+    max-height: 100vh;
+    max-width: none !important;
+    width: 100%;
+    height: 100%;
+    animation: modal-slide-up 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+@keyframes modal-bounce-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+
+  70% {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header-custom {
+  @include flex-between;
+  padding: $spacer-4 $spacer-6;
+  border-bottom: 1px solid $border-color;
+
+  &.mobile-header {
+    padding: $spacer-3 $spacer-4;
+    position: sticky;
+    top: 0;
+    background: rgba($white, 0.98);
+    backdrop-filter: blur(10px);
+    z-index: 1;
+  }
+}
+
+.modal-back-btn {
+  @include touch-target;
+  margin-right: $spacer-2;
+}
+
+.modal-close-btn {
+  @include touch-target;
+}
+
+.modal-body-custom {
+  padding: $spacer-6;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0; // Important for flex scrolling
+
+  &.mobile-body {
+    padding: $spacer-4;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.modal-footer-custom {
+  @include flex-end;
+  gap: $spacer-3;
+  padding: $spacer-4 $spacer-6;
+  border-top: 1px solid $border-color;
+
+  &.mobile-footer {
+    position: sticky;
+    bottom: 0;
+    background: rgba($white, 0.98);
+    backdrop-filter: blur(10px);
+    padding: $spacer-3 $spacer-4;
+    padding-bottom: max($spacer-3, env(safe-area-inset-bottom));
+  }
+}
+
+.modal-title {
+  @include heading-style;
+  font-size: $font-size-xl;
+  margin: 0;
+}
+
+// -----------------------------------------------------------------------------
+// Confirm Dialog Components
+// -----------------------------------------------------------------------------
+
+.confirm-dialog {
+  text-align: center;
+  padding: $spacer-4 0;
+}
+
+.confirm-dialog-icon {
+  @include flex-center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto $spacer-4;
+  border-radius: $border-radius-full;
+
+  &.danger {
+    background: rgba($danger, 0.1);
+    color: $danger;
+  }
+
+  &.warning {
+    background: rgba($warning, 0.1);
+    color: $warning;
+  }
+
+  &.info {
+    background: rgba($info, 0.1);
+    color: $info;
+  }
+}
+
+.confirm-dialog-title {
+  @include heading-style;
+  font-size: $font-size-lg;
+  margin-bottom: $spacer-2;
+}
+
+.confirm-dialog-message {
+  color: $text-secondary;
+  margin-bottom: $spacer-6;
+
+  p {
+    margin: 0;
+  }
+}
+
+.confirm-dialog-actions {
+  @include flex-center;
+  gap: $spacer-3;
+}
+
+// -----------------------------------------------------------------------------
+// Dropdown Components
+// -----------------------------------------------------------------------------
+
+.dropdown-custom {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu-custom {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  padding: $spacer-2;
+  background: rgba($white, 0.98);
+  backdrop-filter: blur(20px);
+  border: 1px solid $border-color;
+  border-radius: $border-radius-xl;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12), 0 0 20px rgba($purple-accent, 0.1);
+  z-index: $z-dropdown;
+  animation: dropdown-pop-in 200ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes dropdown-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dropdown-item-custom {
+  @include flex-start;
+  gap: $spacer-2;
+  padding: $spacer-2 $spacer-3;
+  border-radius: $border-radius-md;
+  color: $text-primary;
+  cursor: pointer;
+  transition: all 300ms ease;
+
+  &:hover {
+    background: rgba($purple-accent, 0.1);
+    color: $purple-accent;
+    transform: translateX(4px);
+  }
+
+  &.active {
+    background: $gradient-full;
+    color: $white;
+  }
+
+  &.danger {
+    color: $danger;
+
+    &:hover {
+      background: rgba($danger, 0.1);
+      color: $danger;
+    }
+  }
+}
+
+.dropdown-divider-custom {
+  height: 1px;
+  margin: $spacer-2 0;
+  background: $border-color;
+}
+
+// -----------------------------------------------------------------------------
+// Table Components
+// -----------------------------------------------------------------------------
+
+.table-container {
+  @include custom-scrollbar;
+  overflow-x: auto;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+}
+
+.table-custom {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: $spacer-3 $spacer-4;
+    text-align: left;
+    border-bottom: 1px solid $border-color;
+  }
+
+  th {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: $gray-50;
+
+    &.sortable {
+      cursor: pointer;
+      user-select: none;
+
+      &:hover {
+        background: $gray-100;
+      }
+    }
+
+    .th-content {
+      @include flex-start;
+      gap: $spacer-1;
+    }
+
+    .sort-indicator {
+      color: $primary-blue;
+    }
+
+    .sort-indicator-placeholder {
+      width: 14px;
+    }
+  }
+
+  tbody tr {
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      background: rgba($purple-accent, 0.04);
+
+      td:first-child {
+        box-shadow: inset 3px 0 0 $purple-accent;
+      }
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+
+    &.clickable {
+      cursor: pointer;
+
+      &:hover {
+        transform: translateX(2px);
+      }
+
+      &:focus {
+        outline: none;
+        background: rgba($purple-accent, 0.06);
+      }
+
+      &:active {
+        transform: translateX(0);
+      }
+    }
+  }
+
+  &.sticky-header th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// DataTable Components
+// -----------------------------------------------------------------------------
+
+.data-table-wrapper {
+  width: 100%;
+
+  &.mobile-scroll {
+    .table-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 20px;
+        background: linear-gradient(to left, rgba($white, 0.9), transparent);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 200ms;
+      }
+
+      &:not(:hover)::after {
+        opacity: 1;
+      }
+    }
+
+    table {
+      min-width: 600px;
+    }
+  }
+}
+
+.data-table-pagination {
+  @include flex-between;
+  padding: $spacer-3 $spacer-4;
+  border-top: 1px solid $border-color;
+  background: $gray-50;
+  border-radius: 0 0 $border-radius-lg $border-radius-lg;
+
+  &.mobile {
+    flex-wrap: wrap;
+    gap: $spacer-2;
+    padding: $spacer-2 $spacer-3;
+
+    .pagination-info {
+      font-size: $font-size-xs;
+    }
+
+    .pagination-pages {
+      font-size: $font-size-xs;
+      padding: 0 $spacer-1;
+    }
+  }
+}
+
+.pagination-info {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.pagination-controls {
+  @include flex-center;
+  gap: $spacer-2;
+}
+
+.pagination-pages {
+  font-size: $font-size-sm;
+  color: $text-primary;
+  padding: 0 $spacer-2;
+}
+
+.data-table-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-3;
+}
+
+.data-table-card {
+  @include card-base;
+  padding: $spacer-4;
+
+  &.clickable {
+    cursor: pointer;
+    @include card-hover;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-blue;
+      box-shadow: 0 0 0 3px rgba($primary-blue, 0.1);
+    }
+  }
+}
+
+.data-table-card-row {
+  @include flex-between;
+  padding: $spacer-2 0;
+  border-bottom: 1px solid $border-color;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+}
+
+.data-table-card-label {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.data-table-card-value {
+  font-size: $font-size-sm;
+  color: $text-primary;
+  text-align: right;
+}
+
+// -----------------------------------------------------------------------------
+// Kanban Components
+// -----------------------------------------------------------------------------
+
+.kanban-board {
+  display: flex;
+  gap: $spacer-4;
+  overflow-x: auto;
+  padding-bottom: $spacer-4;
+  @include custom-scrollbar;
+}
+
+.kanban-column {
+  flex: 0 0 300px;
+  min-width: 300px;
+  background: linear-gradient(180deg, $gray-100, rgba($gray-100, 0.5));
+  border-radius: $border-radius-lg;
+  padding: $spacer-3;
+
+  @include sm-down {
+    flex: 0 0 280px;
+    min-width: 280px;
+  }
+}
+
+.kanban-column-header {
+  @include flex-between;
+  margin-bottom: $spacer-3;
+  padding: $spacer-2;
+}
+
+.kanban-column-title {
+  @include flex-start;
+  gap: $spacer-2;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+}
+
+.kanban-column-count {
+  @include flex-center;
+  width: 24px;
+  height: 24px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  background: $gradient-primary;
+  color: $white;
+  border-radius: $border-radius-full;
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer-2;
+  min-height: 100px;
+}
+
+.kanban-card {
+  @include card-base;
+  @include card-hover;
+  padding: $spacer-3;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &.dragging {
+    opacity: 0.5;
+    transform: rotate(3deg);
+    box-shadow: $shadow-xl, 0 0 30px rgba($purple-accent, 0.3);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Progress Components
+// -----------------------------------------------------------------------------
+
+.progress-custom {
+  height: 8px;
+  background: $gray-200;
+  border-radius: $border-radius-full;
+  overflow: hidden;
+}
+
+.progress-bar-custom {
+  height: 100%;
+  background: $gradient-primary;
+  border-radius: $border-radius-full;
+  transition: width 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+
+  .progress-ring-circle {
+    fill: none;
+    stroke: $gray-200;
+    stroke-width: 4;
+  }
+
+  .progress-ring-progress {
+    fill: none;
+    stroke: url(#gradient-progress);
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// OTP Input Components
+// -----------------------------------------------------------------------------
+
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: $spacer-2;
+  margin-bottom: $spacer-4;
+}
+
+.otp-input {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  border: 2px solid $border-color;
+  border-radius: $border-radius-md;
+  transition: all 300ms ease;
+
+  &:focus {
+    outline: none;
+    border-color: transparent;
+    background: linear-gradient($white, $white) padding-box,
+      $gradient-full border-box;
+    box-shadow: 0 0 20px rgba($purple-accent, 0.3);
+  }
+
+  &.is-invalid {
+    border-color: $danger;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($danger, 0.1);
+    }
+  }
+
+  &:disabled {
+    background: $gray-100;
+    cursor: not-allowed;
+  }
+
+  @include sm-down {
+    width: 42px;
+    height: 48px;
+    font-size: $font-size-xl;
+  }
+}
+
+.otp-countdown {
+  font-size: $font-size-sm;
+}
+
+// -----------------------------------------------------------------------------
+// Auth Form Components
+// -----------------------------------------------------------------------------
+
+.auth-form {
+  width: 100%;
+}
+
+.auth-loading {
+  @include flex-center;
+  padding: $spacer-8;
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    animation: morph-shape 2s ease-in-out infinite, color-cycle 4s ease-in-out infinite;
+  }
+}
+
+// Workspace Selector Components - Modern Design (Matches Login Page)
+// -----------------------------------------------------------------------------
+
+.modern-auth-layout {
+  .workspace-selector {
+    width: 100%;
+  }
+
+  .workspace-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 4px;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #f7fafc;
+      border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+
+      &:hover {
+        background: #94a3b8;
+      }
+    }
+  }
+
+  .workspace-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 20px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+
+    &:hover {
+      background: #f8fafc;
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+
+      .workspace-arrow {
+        color: #667eea;
+        transform: translateX(3px);
+      }
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  .workspace-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);
+  }
+
+  .workspace-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .workspace-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #1a202c;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .workspace-role {
+    font-size: 13px;
+    color: #718096;
+    text-transform: capitalize;
+  }
+
+  .workspace-arrow {
+    color: #a0aec0;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  // Workspace action buttons container
+  .workspace-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+    margin-top: 8px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  // Manage Workspace Button
+  .workspace-manage {
+    .btn-manage-workspace {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #4a5568;
+      background: transparent;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover:not(:disabled) {
+        background: #f7fafc;
+        border-color: #cbd5e1;
+        color: #2d3748;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .workspace-create {
+    .btn-outline-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #667eea;
+      background: transparent;
+      border: 1.5px solid #667eea;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover:not(:disabled) {
+        background: rgba(102, 126, 234, 0.08);
+        border-color: #5a67d8;
+        color: #5a67d8;
+        transform: translateY(-1px);
+      }
+
+      &:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .workspace-empty {
+    text-align: center;
+    padding: 20px 0;
+
+    .empty-state {
+      padding: 32px 0;
+    }
+
+    .empty-state-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      border-radius: 20px;
+      color: #667eea;
+    }
+
+    .empty-state-description {
+      color: #718096;
+      font-size: 15px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-primary {
+      margin-top: 12px;
+    }
+  }
+}
+
+// Workspace Creator Modal (Dark Theme)
+.workspace-creator-modal {
+  width: 100%;
+  max-width: 440px;
+  background: #18182b !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+
+  &::before {
+    display: none;
+  }
+
+  .modal-header-custom {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+
+    .modal-title {
+      color: white;
+    }
+
+    .btn-icon {
+      color: rgba(255, 255, 255, 0.5);
+
+      &:hover {
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+
+  .modal-body-custom {
+    .text-muted {
+      color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    .form-label {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .form-control {
+      color: white;
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      &:focus {
+        border-color: #6366f1;
+        background: rgba(99, 102, 241, 0.08);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      }
+
+      &.is-invalid {
+        border-color: #ef4444;
+      }
+    }
+
+    .invalid-feedback {
+      color: #f87171;
+    }
+
+    .form-helper-text {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+  }
+
+  .modal-footer-custom {
+    border-top-color: rgba(255, 255, 255, 0.08);
+
+    .btn-outline-secondary {
+      color: rgba(255, 255, 255, 0.7);
+      border-color: rgba(255, 255, 255, 0.15);
+      background: transparent;
+
+      &:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: white;
+      }
+    }
+
+    .btn-primary {
+      background: #6366f1;
+      border: none;
+
+      &:hover:not(:disabled) {
+        background: #4f46e5;
+        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+      }
+    }
+  }
+
+  @include sm-down {
+    max-width: none;
+    margin: 16px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Invite Status Components
+// -----------------------------------------------------------------------------
+
+.invite-status {
+  text-align: center;
+  padding: $spacer-4 0;
+}
+
+.invite-loading,
+.invite-success,
+.invite-error {
+  @include flex-column-center;
+
+  .spinner {
+    width: 48px;
+    height: 48px;
+    animation: morph-shape 2s ease-in-out infinite, color-cycle 4s ease-in-out infinite;
+  }
+}
+
+.invite-icon {
+  @include flex-center;
+  width: 80px;
+  height: 80px;
+  border-radius: $border-radius-full;
+  margin-bottom: $spacer-4;
+
+  &.success {
+    background: rgba($success, 0.1);
+    color: $success;
+  }
+
+  &.error {
+    background: rgba($danger, 0.1);
+    color: $danger;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Responsive Table Utilities
+// -----------------------------------------------------------------------------
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  
+  @include md-down {
+    display: block;
+    border-radius: $border-radius;
+  }
+  
+  table {
+    min-width: 600px; // Minimum width before horizontal scroll
+    
+    @include sm-down {
+      font-size: $font-size-sm;
+    }
+  }
+}
+
+// Table specific mobile adaptations
+.mobile-table-card {
+  @include sm-down {
+    display: block;
+    
+    thead {
+      display: none; // Hide headers on mobile
+    }
+    
+    tr {
+      display: block;
+      margin-bottom: $spacer-4;
+      border: 1px solid var(--theme-glass-border);
+      border-radius: $border-radius-md;
+      padding: $spacer-3;
+      background: var(--theme-glass-bg);
+    }
+    
+    td {
+      display: block;
+      text-align: right;
+      padding: $spacer-2 0;
+      border-bottom: 1px solid var(--theme-glass-border);
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
+      &::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: $font-weight-semibold;
+        color: var(--theme-text-secondary);
+      }
+    }
+  }
+}
+
+// Form responsive helpers
+.form-row-responsive {
+  display: flex;
+  gap: $spacer-4;
+  
+  @include md-down {
+    flex-direction: column;
+    gap: $spacer-3;
+  }
+}
+
+// Button group responsive
+.btn-group-responsive {
+  display: flex;
+  gap: $spacer-2;
+  
+  @include sm-down {
+    flex-direction: column;
+    
+    button, .btn {
+      width: 100%;
+    }
+  }
+}

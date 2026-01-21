@@ -1,0 +1,234 @@
+// =============================================================================
+// Bootstrap Custom Styles - Gemini Theme Enhancements
+// =============================================================================
+//
+// This file contains custom Bootstrap component extensions using modern @use syntax.
+// We don't import Bootstrap SCSS here - that's handled via pre-compiled CSS.
+// These are purely our Gemini-themed customizations on top of Bootstrap.
+
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// -----------------------------------------------------------------------------
+// Button Enhancements
+// -----------------------------------------------------------------------------
+
+.btn {
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:focus-visible {
+        outline: 2px solid v.$primary-blue;
+        outline-offset: 2px;
+        box-shadow: 0 0 15px rgba(v.$purple-accent, 0.3);
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 20px rgba(v.$purple-accent, 0.4);
+    }
+
+    &:active {
+        transform: scale(0.97);
+    }
+}
+
+.btn-primary {
+    background: v.$gradient-primary;
+    border: none;
+
+    &:hover {
+        background: v.$gradient-primary;
+        box-shadow: 0 0 25px rgba(v.$primary-blue, 0.5);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Form Control Enhancements
+// -----------------------------------------------------------------------------
+
+.form-control,
+.form-select {
+    transition: all 300ms cubic-bezier(0.4, 0.2, 1);
+
+    &:focus {
+        border-color: v.$primary-blue;
+        box-shadow: 0 0 0 3px rgba(v.$primary-blue, 0.15), 0 0 15px rgba(v.$purple-accent, 0.1);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Card Enhancements
+// -----------------------------------------------------------------------------
+
+.card {
+    border: 1px solid v.$border-color;
+    border-radius: v.$border-radius-xl;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+        border-color: rgba(v.$purple-accent, 0.3);
+        box-shadow: v.$shadow-lg, 0 0 20px rgba(v.$purple-accent, 0.15);
+        transform: translateY(-2px);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Modal Enhancements
+// -----------------------------------------------------------------------------
+
+.modal-content {
+    border: none;
+    box-shadow: v.$shadow-xl, 0 0 40px rgba(v.$purple-accent, 0.15);
+    border-radius: v.$border-radius-2xl;
+}
+
+// -----------------------------------------------------------------------------
+// Dropdown Enhancements
+// -----------------------------------------------------------------------------
+
+.dropdown-menu {
+    border: 1px solid v.$border-color;
+    box-shadow: v.$shadow-lg, 0 0 20px rgba(v.$purple-accent, 0.1);
+    padding: v.$spacer-2;
+    border-radius: v.$border-radius-xl;
+    backdrop-filter: blur(20px);
+    background: rgba(v.$white, 0.98);
+}
+
+.dropdown-item {
+    border-radius: v.$border-radius-md;
+    padding: v.$spacer-2 v.$spacer-3;
+    transition: all 300ms ease;
+
+    &:hover,
+    &:focus {
+        background: rgba(v.$purple-accent, 0.1);
+        color: v.$purple-accent;
+        transform: translateX(4px);
+    }
+
+    &.active,
+    &:active {
+        background: v.$gradient-full;
+        color: v.$white;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Badge Enhancements
+// -----------------------------------------------------------------------------
+
+.badge {
+    font-weight: v.$font-weight-medium;
+    border-radius: v.$border-radius-full;
+}
+
+// -----------------------------------------------------------------------------
+// Table Enhancements
+// -----------------------------------------------------------------------------
+
+.table {
+    th {
+        font-weight: v.$font-weight-semibold;
+        color: v.$text-secondary;
+        text-transform: uppercase;
+        font-size: v.$font-size-xs;
+        letter-spacing: 0.05em;
+    }
+
+    tbody tr {
+        transition: all 300ms ease;
+
+        &:hover {
+            background: rgba(v.$purple-accent, 0.04);
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Alert Enhancements
+// -----------------------------------------------------------------------------
+
+.alert {
+    border: none;
+
+    &.alert-success {
+        background: linear-gradient(135deg, rgba(v.$success, 0.1), rgba(v.$success, 0.05));
+        color: v.$success-dark;
+    }
+
+    &.alert-danger {
+        background: linear-gradient(135deg, rgba(v.$danger, 0.1), rgba(v.$danger, 0.05));
+        color: v.$danger-dark;
+    }
+
+    &.alert-warning {
+        background: linear-gradient(135deg, rgba(v.$warning, 0.1), rgba(v.$warning, 0.05));
+        color: v.$warning-dark;
+    }
+
+    &.alert-info {
+        background: linear-gradient(135deg, rgba(v.$info, 0.1), rgba(v.$info, 0.05));
+        color: v.$info-dark;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Toast Enhancements
+// -----------------------------------------------------------------------------
+
+.toast {
+    border: none;
+    box-shadow: v.$shadow-lg, 0 0 20px rgba(v.$purple-accent, 0.1);
+    backdrop-filter: blur(20px);
+}
+
+// -----------------------------------------------------------------------------
+// Pagination Enhancements
+// -----------------------------------------------------------------------------
+
+.page-link {
+    transition: all 300ms ease;
+
+    &:focus {
+        box-shadow: 0 0 0 3px rgba(v.$primary-blue, 0.15);
+    }
+
+    &:hover {
+        background: rgba(v.$purple-accent, 0.1);
+        color: v.$purple-accent;
+    }
+}
+
+.page-item.active .page-link {
+    background: v.$gradient-primary;
+    border-color: transparent;
+}
+
+// -----------------------------------------------------------------------------
+// Progress Bar Enhancements
+// -----------------------------------------------------------------------------
+
+.progress {
+    overflow: visible;
+
+    .progress-bar {
+        border-radius: v.$border-radius-full;
+        background: v.$gradient-primary;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Spinner Enhancements
+// -----------------------------------------------------------------------------
+
+.spinner-border,
+.spinner-grow {
+    color: v.$primary-blue;
+}
+
+.spinner-border {
+    border-color: transparent;
+    border-top-color: v.$primary-blue;
+    border-right-color: v.$purple-accent;
+}

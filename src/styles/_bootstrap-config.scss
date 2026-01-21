@@ -1,0 +1,50 @@
+// =============================================================================
+// Bootstrap Configuration - Modern Sass Module System
+// =============================================================================
+// 
+// This file contains Bootstrap variable overrides using modern @use syntax.
+// Since we import pre-compiled Bootstrap CSS in main.tsx, these variables
+// are used only for our custom components that need Bootstrap-like styling.
+
+@use 'variables' as v;
+
+// Re-export Bootstrap-compatible variables for our custom components
+// These mirror Bootstrap's variables but use our Gemini theme
+
+// Colors - using Gemini palette
+$primary: v.$primary-blue !default;
+$secondary: v.$purple-accent !default;
+$success: v.$success !default;
+$info: v.$accent-blue !default;
+$warning: v.$accent-yellow !default;
+$danger: v.$accent-red !default;
+$light: v.$gray-100 !default;
+$dark: v.$gray-900 !default;
+
+// Typography
+$font-family-sans-serif: v.$font-family-base !default;
+$font-family-monospace: v.$font-family-mono !default;
+
+// Spacing
+$spacer: v.$spacer !default;
+
+// Border - Gemini rounded style
+$border-radius: v.$border-radius !default;
+$border-radius-sm: v.$border-radius-sm !default;
+$border-radius-lg: v.$border-radius-lg !default;
+$border-color: v.$border-color !default;
+
+// Shadows
+$box-shadow-sm: v.$shadow-sm !default;
+$box-shadow: v.$shadow !default;
+$box-shadow-lg: v.$shadow-lg !default;
+
+// Body
+$body-bg: v.$bg-body !default;
+$body-color: v.$text-primary !default;
+
+// Links
+$link-color: v.$primary-blue !default;
+
+// Components
+$border-radius-pill: v.$border-radius-full !default;

@@ -1,0 +1,272 @@
+// =============================================================================
+// Theme System - Light & Dark Mode CSS Variables
+// =============================================================================
+
+// Light Mode (Day Theme) - Default
+:root,
+:root[data-theme="light"] {
+    // Background Colors
+    --color-bg-primary: #f8fafc;
+    --color-bg-secondary: #f1f5f9;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f8fafc;
+
+    // Text Colors
+    --color-text-primary: #1a202c;
+    --color-text-secondary: #4a5568;
+    --color-text-muted: #718096;
+    --color-text-inverse: #ffffff;
+
+    // Border Colors
+    --color-border: #e2e8f0;
+    --color-border-hover: #cbd5e1;
+    --color-border-focus: #667eea;
+
+    // Brand Colors
+    --color-primary: #667eea;
+    --color-primary-hover: #5a67d8;
+    --color-primary-light: rgba(102, 126, 234, 0.1);
+    --color-gradient-start: #667eea;
+    --color-gradient-end: #764ba2;
+
+    // Semantic Colors
+    --color-success: #22c55e;
+    --color-success-light: rgba(34, 197, 94, 0.1);
+    --color-warning: #f59e0b;
+    --color-warning-light: rgba(245, 158, 11, 0.1);
+    --color-danger: #ef4444;
+    --color-danger-light: rgba(239, 68, 68, 0.1);
+    --color-info: #3b82f6;
+    --color-info-light: rgba(59, 130, 246, 0.1);
+
+    // Shadows
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+    --shadow-primary: 0 4px 12px rgba(102, 126, 234, 0.25);
+
+    // Card & Component Backgrounds
+    --color-card-bg: #ffffff;
+    --color-card-border: #e2e8f0;
+    --color-input-bg: #ffffff;
+    --color-input-border: #e2e8f0;
+    --color-dropdown-bg: #ffffff;
+
+    // Sidebar & Navigation
+    --color-sidebar-bg: rgba(255, 255, 255, 0.95);
+    --color-sidebar-border: rgba(226, 232, 240, 0.8);
+    --color-navbar-bg: #ffffff;
+    --color-navbar-border: #e2e8f0;
+
+    // State Colors
+    --color-hover-bg: #f7fafc;
+    --color-active-bg: #e2e8f0;
+    --color-selected-bg: rgba(102, 126, 234, 0.08);
+
+    // Chart Colors
+    --color-chart-1: #667eea;
+    --color-chart-2: #764ba2;
+    --color-chart-3: #f59e0b;
+    --color-chart-4: #22c55e;
+    --color-chart-5: #3b82f6;
+
+    // Auth System - Premium Light Mode (Attractive & Holographic)
+    // Background: "Very Attractive" - Vibrant Holographic Aurora
+    --auth-bg-start: #e0f2fe;        // Sky Blue (Top)
+    --auth-bg-mid: #e8dff5;          // Soft Lavender (Middle)
+    --auth-bg-end: #fce7f3;          // Soft Rose (Bottom)
+    --auth-bg-vignette: rgba(71, 85, 105, 0.05); // Very subtle vignette
+    
+    // True Glassmorphism - "Ultra Clear / See-Through"
+    // 5% Opacity to show graph lines clearly behind the card
+    --auth-glass-bg: rgba(255, 255, 255, 0.05);
+    --auth-glass-border: rgba(255, 255, 255, 0.6); // Clear border frame
+    --auth-glass-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.12); // Deep shadow lift
+    
+    // Text: Maximum Contrast & Readability
+    --auth-text-primary: #0a0d14;    // Near Black
+    --auth-text-secondary: #0f172a;  // Darkest Slate
+    --auth-text-muted: #334155;      // Slate 700
+    
+    // Accent: Violet
+    --auth-accent: #7c3aed;          // Violet 600
+    --auth-accent-hover: #6d28d9;    // Violet 700
+    --auth-accent-light: rgba(124, 58, 237, 0.15);
+    
+    // Inputs: Glassy
+    --auth-input-bg: rgba(255, 255, 255, 0.4);
+    --auth-input-border: #94a3b8;    // Slate 400
+    --auth-input-focus-border: #7c3aed;
+
+    // =========================================================================
+    // Theme Compat & Glass System (New)
+    // =========================================================================
+    --theme-bg-primary: var(--color-bg-primary);
+    --theme-bg-secondary: var(--color-bg-secondary);
+    --theme-text-primary: var(--color-text-primary);
+    --theme-text-secondary: var(--color-text-secondary);
+    --theme-text-muted: var(--color-text-muted);
+    --theme-border: var(--color-border);
+    --theme-primary: var(--color-primary);
+    
+    // STRICT MASTER PROMPT VALUES
+    --theme-glass-bg: rgba(255, 255, 255, 0.35);
+    --theme-glass-border: rgba(255, 255, 255, 0.45);
+    --theme-glass-blur: blur(18px) saturate(160%);
+    --theme-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+    --theme-glass-hover-bg: rgba(255, 255, 255, 0.45);
+    --theme-glass-hover-border: rgba(255, 255, 255, 0.6);
+    --theme-shadow-color: rgba(0, 0, 0, 0.08);
+
+    --theme-card-bg: var(--color-card-bg);
+    --theme-input-bg: var(--color-input-bg);
+    --theme-input-focus-bg: #ffffff;
+}
+
+// Dark Mode (Night Theme)
+:root[data-theme="dark"] {
+    // Background Colors
+    --color-bg-primary: #0f172a;
+    --color-bg-secondary: #1e293b;
+    --color-surface: #1e293b;
+    --color-surface-hover: #334155;
+
+    // Text Colors
+    --color-text-primary: #f1f5f9;
+    --color-text-secondary: #cbd5e1;
+    --color-text-muted: #94a3b8;
+    --color-text-inverse: #0f172a;
+
+    // Border Colors
+    --color-border: #334155;
+    --color-border-hover: #475569;
+    --color-border-focus: #818cf8;
+
+    // Brand Colors (adjusted for dark mode)
+    --color-primary: #818cf8;
+    --color-primary-hover: #a78bfa;
+    --color-primary-light: rgba(129, 140, 248, 0.15);
+    --color-gradient-start: #818cf8;
+    --color-gradient-end: #a78bfa;
+
+    // Semantic Colors (adjusted)
+    --color-success: #4ade80;
+    --color-success-light: rgba(74, 222, 128, 0.15);
+    --color-warning: #fbbf24;
+    --color-warning-light: rgba(251, 191, 36, 0.15);
+    --color-danger: #f87171;
+    --color-danger-light: rgba(248, 113, 113, 0.15);
+    --color-info: #60a5fa;
+    --color-info-light: rgba(96, 165, 250, 0.15);
+
+    // Shadows (darker for dark mode)
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.6);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.7);
+    --shadow-primary: 0 4px 12px rgba(129, 140, 248, 0.3);
+
+    // Card & Component Backgrounds
+    --color-card-bg: #1e293b;
+    --color-card-border: #334155;
+    --color-input-bg: #1e293b;
+    --color-input-border: #334155;
+    --color-dropdown-bg: #1e293b;
+
+    // Sidebar & Navigation
+    --color-sidebar-bg: rgba(30, 41, 59, 0.95);
+    --color-sidebar-border: rgba(51, 65, 85, 0.8);
+    --color-navbar-bg: #1e293b;
+    --color-navbar-border: #334155;
+
+    // State Colors
+    --color-hover-bg: #334155;
+    --color-active-bg: #475569;
+    --color-selected-bg: rgba(129, 140, 248, 0.15);
+
+    // Chart Colors (brighter for dark mode)
+    --color-chart-1: #818cf8;
+    --color-chart-2: #a78bfa;
+    --color-chart-3: #fbbf24;
+    --color-chart-4: #4ade80;
+    --color-chart-5: #60a5fa;
+
+    // Auth System - Dark Mode (LOCKED - NO CHANGES, existing design preserved)
+    --auth-bg-start: #0a0b1e;        // Deep navy (existing)
+    --auth-bg-mid: #13152a;          // Darker navy (existing)
+    --auth-bg-end: #1a1d35;          // Medium navy (existing)
+    --auth-bg-vignette: rgba(0, 0, 0, 0.2); // Darker edges
+    
+    // Glassmorphism - Dark Mode (existing design)
+    --auth-glass-bg: rgba(255, 255, 255, 0.03);
+    --auth-glass-border: rgba(255, 255, 255, 0.08);
+    --auth-glass-shadow: rgba(0, 0, 0, 0.5);
+    
+    // Text - Dark Mode (existing)
+    --auth-text-primary: #f1f5f9;
+    --auth-text-secondary: #cbd5e1;
+    --auth-text-muted: #94a3b8;
+    
+    // Accent - Dark Mode (existing)
+    --auth-accent: #a78bfa;
+    --auth-accent-hover: #c4b5fd;
+    --auth-accent-light: rgba(167, 139, 250, 0.15);
+    
+    // Inputs - Dark Mode (existing)
+    --auth-input-bg: rgba(255, 255, 255, 0.04);
+    --auth-input-border: rgba(255, 255, 255, 0.1);
+    --auth-input-focus-border: #a78bfa;
+
+    // =========================================================================
+    // Theme Compat & Glass System (New)
+    // =========================================================================
+    --theme-bg-primary: var(--color-bg-primary);
+    --theme-bg-secondary: var(--color-bg-secondary);
+    --theme-text-primary: var(--color-text-primary);
+    --theme-text-secondary: var(--color-text-secondary);
+    --theme-text-muted: var(--color-text-muted);
+    --theme-border: var(--color-border);
+    --theme-primary: var(--color-primary);
+    
+    // STRICT MASTER PROMPT VALUES
+    --theme-glass-bg: rgba(20, 20, 30, 0.55);
+    --theme-glass-border: rgba(255, 255, 255, 0.12);
+    --theme-glass-blur: blur(22px) saturate(140%);
+    --theme-glass-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+
+    --theme-glass-hover-bg: rgba(30, 30, 45, 0.65);
+    --theme-glass-hover-border: rgba(255, 255, 255, 0.2);
+    --theme-shadow-color: rgba(0, 0, 0, 0.55);
+
+    --theme-card-bg: var(--color-card-bg);
+    --theme-input-bg: var(--color-input-bg);
+    --theme-input-focus-bg: #1e293b;
+}
+
+// Smooth theme transitions
+* {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 300ms;
+    transition-timing-function: ease-in-out;
+}
+
+// Disable transitions for elements that shouldn't animate
+input,
+textarea,
+select,
+button,
+[role="button"],
+.no-theme-transition {
+    transition-property: none;
+}
+
+// Global body styles with theme support
+body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    transition: background-color 300ms ease-in-out, color 300ms ease-in-out;
+}

@@ -1,0 +1,457 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// =============================================================================
+// Roles Page - Glassmorphism Design
+// =============================================================================
+
+.roles-page {
+    padding: 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s ease;
+
+    @media (max-width: 768px) {
+        padding: 20px 16px;
+    }
+}
+
+// =============================================================================
+// Page Header
+// =============================================================================
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+
+    @media (max-width: 640px) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.page-header-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.page-title {
+    margin: 0 0 8px 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--theme-text-primary);
+    letter-spacing: -0.75px;
+
+    @media (max-width: 768px) {
+        font-size: 28px;
+    }
+}
+
+.page-subtitle {
+    margin: 0;
+    font-size: 16px;
+    color: var(--theme-text-secondary);
+    font-weight: 500;
+}
+
+// =============================================================================
+// Roles Content & Grid
+// =============================================================================
+
+.roles-content {
+    // Transparent container for the grid items to float on
+    // The glass effect is on the cards themselves for better depth
+    padding: 0; 
+}
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+// =============================================================================
+// Role Card - Glass Style
+// =============================================================================
+
+.role-card {
+    position: relative;
+    background: var(--theme-glass-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--theme-glass-border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 6px -1px var(--theme-shadow-color);
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        opacity: 0.7;
+        transition: opacity 0.3s ease;
+    }
+
+    &:hover {
+        transform: translateY(-4px);
+        border-color: var(--theme-glass-hover-border);
+        box-shadow: 0 12px 24px -4px var(--theme-shadow-color);
+
+        &::before {
+            opacity: 1;
+            box-shadow: 0 2px 12px var(--color-primary-transparent);
+        }
+    }
+
+    &.role-card-owner::before {
+        background: linear-gradient(90deg, var(--color-success), #10b981);
+    }
+}
+
+.role-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 16px;
+}
+
+.role-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--theme-glass-bg-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    border: 1px solid var(--theme-glass-border);
+
+    &.owner {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--color-success);
+        border-color: rgba(16, 185, 129, 0.2);
+    }
+}
+
+.role-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.role-name {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--theme-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.owner-badge {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--color-success);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.role-meta {
+    font-size: 13px;
+    color: var(--theme-text-muted);
+    font-weight: 500;
+}
+
+.role-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 80px;
+}
+
+.role-stats {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.role-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--theme-text-secondary);
+    
+    svg {
+        color: var(--theme-text-muted);
+    }
+}
+
+.role-description {
+    margin: 0;
+    font-size: 14px;
+    color: var(--theme-text-secondary);
+    line-height: 1.6;
+}
+
+.role-card-actions {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--theme-glass-border);
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+
+    // Target the PermissionButtons (which render as buttons with btn-ghost)
+    button {
+        background: transparent;
+        border: 1px solid transparent;
+        color: var(--theme-text-secondary);
+        transition: all 0.2s ease;
+
+        &:hover:not(:disabled) {
+            background: var(--theme-glass-hover-bg);
+            border-color: var(--theme-glass-hover-border);
+            color: var(--color-primary);
+        }
+
+        &.danger {
+            color: var(--theme-text-secondary);
+            &:hover:not(:disabled) {
+                background: rgba(239, 68, 68, 0.1);
+                border-color: rgba(239, 68, 68, 0.2);
+                color: var(--color-danger);
+            }
+        }
+    }
+}
+
+// =============================================================================
+// Permission Selector & Role Form - Glass Style
+// =============================================================================
+
+.role-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.role-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.role-form-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--theme-text-primary);
+    margin: 0;
+}
+
+.permission-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.permission-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--theme-glass-bg-subtle);
+    border-radius: 12px;
+    border: 1px solid var(--theme-glass-border);
+    
+    .permission-summary-text {
+        font-size: 14px;
+        color: var(--theme-text-secondary);
+    }
+}
+
+.clear-all-btn {
+    background: none;
+    border: none;
+    color: var(--color-danger);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+
+    &:hover {
+        background: rgba(239, 68, 68, 0.1);
+    }
+}
+
+.permission-category {
+    background: var(--theme-glass-bg);
+    border: 1px solid var(--theme-glass-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+
+    &:hover {
+        border-color: var(--theme-glass-hover-border);
+    }
+}
+
+.permission-category-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.02);
+    transition: background 0.2s;
+
+    &:hover {
+        background: var(--theme-glass-bg-subtle);
+    }
+}
+
+.permission-category-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    color: var(--theme-text-primary);
+    font-size: 15px;
+
+    .category-icon {
+        color: var(--color-primary);
+        display: flex;
+    }
+}
+
+.permission-category-count {
+    font-size: 13px;
+    color: var(--theme-text-muted);
+    font-weight: 500;
+}
+
+.permission-category-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.select-all-btn {
+    background: var(--theme-glass-bg-subtle);
+    border: 1px solid var(--theme-glass-border);
+    color: var(--theme-text-secondary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+        background: var(--theme-glass-hover-bg);
+        color: var(--color-primary);
+        border-color: var(--color-primary-transparent);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.permission-category-toggle {
+    color: var(--theme-text-muted);
+    transition: transform 0.3s ease;
+
+    &.expanded {
+        transform: rotate(180deg);
+    }
+}
+
+.permission-list {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    border-top: 1px solid var(--theme-glass-border);
+    background: rgba(0, 0, 0, 0.02); // Slight darken for contrast
+}
+
+.permission-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.2s;
+
+    &:hover {
+        background: var(--theme-glass-bg-subtle);
+    }
+}
+
+.permission-checkbox {
+    margin-top: 3px;
+    accent-color: var(--color-primary);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.permission-label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.permission-key {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--theme-text-primary);
+    text-transform: capitalize;
+}
+
+.permission-description {
+    font-size: 12px;
+    color: var(--theme-text-muted);
+    line-height: 1.3;
+}
+
+// =============================================================================
+// Empty State & Skeleton
+// =============================================================================
+
+.roles-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    background: var(--theme-glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--theme-glass-border);
+    border-radius: 16px;
+}

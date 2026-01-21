@@ -1,0 +1,63 @@
+// ThemeToggle Component Styles
+.theme-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    
+    // Glassy Button - No solid white
+    background: rgba(255, 255, 255, 0.15); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    border-radius: 12px; // Match other topbar buttons
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--theme-text-secondary);
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.4);
+        color: var(--theme-text-primary);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-sm);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:focus {
+        outline: none;
+        border-color: var(--theme-glass-hover-border);
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+}
+
+.theme-toggle-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+
+    .theme-toggle:hover & {
+        transform: rotate(15deg);
+    }
+}
+
+.icon-sun,
+.icon-moon {
+    transition: opacity 0.2s ease, transform 0.3s ease;
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+    .theme-toggle {
+        width: 36px;
+        height: 36px;
+    }
+}

@@ -1,0 +1,1302 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// =============================================================================
+// Notifications Page - Premium Glassmorphism Design System
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Glass Base Styles
+// -----------------------------------------------------------------------------
+
+%glass-card-notifications {
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 18px;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// -----------------------------------------------------------------------------
+// Page Layout
+// -----------------------------------------------------------------------------
+
+.notifications-page {
+  padding: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease;
+
+  @media (max-width: 768px) {
+    padding: 20px 16px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Page Header
+// -----------------------------------------------------------------------------
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+}
+
+.page-header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-title {
+  margin: 0 0 8px 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--theme-text-primary);
+  letter-spacing: -0.75px;
+
+  @media (max-width: 768px) {
+    font-size: 26px;
+  }
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--theme-text-secondary);
+  font-weight: 400;
+}
+
+.page-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  // Glassy action buttons
+  .btn {
+    @extend %glass-card-notifications;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 500;
+    gap: 8px;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+    
+    svg {
+      transition: transform 0.3s ease;
+    }
+    
+    &:hover svg {
+      transform: scale(1.1);
+    }
+  }
+  
+  .spinning {
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Search & Filter Toolbar
+// -----------------------------------------------------------------------------
+
+.notifications-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+}
+
+.notifications-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 200px;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.notifications-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// Glassy Search Bar
+.notifications-search {
+  @extend %glass-card-notifications;
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  
+  &:hover {
+    transform: none;
+  }
+  
+  &:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  }
+  
+  @media (max-width: 640px) {
+    max-width: 100%;
+  }
+}
+
+.notifications-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--theme-text-muted);
+  pointer-events: none;
+}
+
+.notifications-search-input {
+  width: 100%;
+  padding: 12px 40px 12px 44px;
+  font-size: 14px;
+  color: var(--theme-text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+
+  &::placeholder {
+    color: var(--theme-text-muted);
+  }
+}
+
+.notifications-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  border-radius: 8px;
+  color: var(--theme-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--theme-text-primary);
+  }
+}
+
+// Filter Tabs
+.notification-tabs {
+  display: flex;
+  gap: 4px;
+  @extend %glass-card-notifications;
+  padding: 4px;
+  border-radius: 12px;
+
+  @media (max-width: 640px) {
+    width: 100%;
+  }
+}
+
+.notification-tab {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  min-height: 44px;
+
+  &:hover:not(.active) {
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--color-primary);
+  }
+
+  &.active {
+    background: var(--theme-glass-bg);
+    color: var(--color-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border-radius: 10px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Filters Panel
+// -----------------------------------------------------------------------------
+
+.notifications-filters {
+  @extend %glass-card-notifications;
+  padding: 20px;
+  margin-bottom: 24px;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notifications-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.notifications-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notifications-filter-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.notifications-filter-select {
+  @extend %glass-card-notifications;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--theme-text-primary);
+  border-radius: 12px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 40px;
+  
+  &:hover {
+    transform: none;
+  }
+  
+  &:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  }
+  
+  option {
+    background: var(--theme-bg-primary);
+    color: var(--theme-text-primary);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Notifications Content
+// -----------------------------------------------------------------------------
+
+.notifications-content {
+  @extend %glass-card-notifications;
+  overflow: hidden;
+  min-height: 400px;
+
+  @media (max-width: 768px) {
+    border-radius: 14px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Notification Groups & Sticky Headers
+// -----------------------------------------------------------------------------
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.notification-group {
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--theme-glass-border);
+  }
+}
+
+.notification-group-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 14px 20px;
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--theme-glass-border);
+}
+
+.notification-group-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--theme-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.notification-group-items {
+  display: flex;
+  flex-direction: column;
+}
+
+// -----------------------------------------------------------------------------
+// Notification Item - Full View (Glassy Card)
+// -----------------------------------------------------------------------------
+
+.notification-item-full {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--theme-glass-border);
+  transition: all 0.25s ease;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  &:hover {
+    background: var(--theme-glass-hover-bg);
+    
+    .notification-item-hover-actions {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  // Unread state
+  &.unread {
+    background: linear-gradient(
+      90deg,
+      rgba(99, 102, 241, 0.06) 0%,
+      transparent 100%
+    );
+    
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #6366f1, #8b5cf6);
+      border-radius: 0 2px 2px 0;
+    }
+    
+    .notification-item-title {
+      font-weight: 700;
+    }
+    
+    .notification-item-icon {
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+    }
+  }
+}
+
+.notification-item-main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  
+  @media (max-width: 640px) {
+    gap: 12px;
+    padding: 14px 16px;
+  }
+}
+
+.notification-item-icon {
+  @include flex-center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  // Icon color variants
+  &.icon-default {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08));
+    color: #6366f1;
+  }
+  
+  &.icon-primary {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08));
+    color: #6366f1;
+  }
+  
+  &.icon-success {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.08));
+    color: #10b981;
+  }
+  
+  &.icon-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(217, 119, 6, 0.08));
+    color: #f59e0b;
+  }
+  
+  &.icon-info {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(37, 99, 235, 0.08));
+    color: #3b82f6;
+  }
+  
+  &.icon-danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.12), rgba(220, 38, 38, 0.08));
+    color: #ef4444;
+  }
+}
+
+.notification-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-item-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.notification-item-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  line-height: 1.4;
+}
+
+.unread-badge {
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+
+.notification-item-message {
+  font-size: 14px;
+  color: var(--theme-text-secondary);
+  line-height: 1.5;
+  margin: 0 0 8px 0;
+}
+
+.notification-item-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.notification-item-time {
+  font-size: 12px;
+  color: var(--theme-text-muted);
+}
+
+.notification-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-primary);
+  font-weight: 500;
+  transition: color 0.2s;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Hover Actions
+// -----------------------------------------------------------------------------
+
+.notification-item-hover-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 16px;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.2s ease;
+  
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.notification-action-btn {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--theme-glass-bg);
+  border: 1px solid var(--theme-glass-border);
+  color: var(--theme-text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: var(--theme-glass-hover-bg);
+    color: var(--color-primary);
+    border-color: rgba(99, 102, 241, 0.2);
+  }
+  
+  &.mark-read:hover {
+    background: rgba(16, 185, 129, 0.08);
+    color: #10b981;
+    border-color: rgba(16, 185, 129, 0.2);
+  }
+  
+  &.delete:hover {
+    background: rgba(239, 68, 68, 0.08);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.2);
+  }
+}
+
+// Mobile 3-Dot Menu
+.notification-item-mobile-menu {
+  display: none;
+  
+  @media (max-width: 768px) {
+    display: flex;
+    align-items: center;
+    padding-right: 12px;
+  }
+}
+
+.notification-mobile-menu-btn {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  color: var(--theme-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: var(--theme-glass-bg);
+    color: var(--theme-text-primary);
+  }
+}
+
+.notification-mobile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 12px;
+  min-width: 160px;
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 6px;
+  z-index: 100;
+  animation: dropdownFadeIn 0.15s ease;
+  
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--theme-text-primary);
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    
+    &:hover {
+      background: var(--theme-glass-hover-bg);
+    }
+    
+    &.danger {
+      color: var(--color-danger);
+      
+      &:hover {
+        background: rgba(239, 68, 68, 0.08);
+      }
+    }
+  }
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Current actions (shown on right side)
+.notification-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 16px;
+  
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Compact Notification Item (for dropdowns)
+// -----------------------------------------------------------------------------
+
+.notification-item-compact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--theme-glass-border);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  &:hover {
+    background: var(--theme-glass-hover-bg);
+  }
+  
+  &.unread {
+    background: rgba(99, 102, 241, 0.04);
+  }
+}
+
+.unread-indicator {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Empty State
+// -----------------------------------------------------------------------------
+
+.empty-state {
+  @extend %glass-card-notifications;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  margin: 40px 24px;
+  border-radius: 16px;
+  
+  &:hover {
+    transform: none;
+  }
+}
+
+.empty-state-icon {
+  @include flex-center;
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08));
+  color: var(--color-primary);
+  margin-bottom: 20px;
+  
+  svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.empty-state-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  margin: 0 0 8px 0;
+}
+
+.empty-state-description {
+  font-size: 14px;
+  color: var(--theme-text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+// -----------------------------------------------------------------------------
+// Pagination
+// -----------------------------------------------------------------------------
+
+.data-table-pagination {
+  @extend %glass-card-notifications;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  margin-top: 24px;
+  border-radius: 14px;
+  
+  &:hover {
+    transform: none;
+  }
+  
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+.pagination-info {
+  font-size: 14px;
+  color: var(--theme-text-secondary);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination-pages {
+  font-size: 14px;
+  color: var(--theme-text-primary);
+  font-weight: 500;
+}
+
+// -----------------------------------------------------------------------------
+// Loading Skeleton
+// -----------------------------------------------------------------------------
+
+.notifications-skeleton {
+  padding: 20px;
+  
+  .skeleton-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--theme-glass-border);
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--theme-glass-border) 25%,
+    rgba(99, 102, 241, 0.08) 50%,
+    var(--theme-glass-border) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonLoading 1.5s infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeletonLoading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Mobile Responsive
+// -----------------------------------------------------------------------------
+
+@media (max-width: 768px) {
+  .notification-item-full {
+    flex-direction: column;
+  }
+  
+  .notification-item-main {
+    width: 100%;
+  }
+  
+  .notification-item-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .notification-group-header {
+    padding: 12px 16px;
+  }
+}
+
+// Touch targets
+@media (max-width: 768px) {
+  .notification-tab,
+  .notification-action-btn,
+  .notification-mobile-menu-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Dark Mode Overrides
+// -----------------------------------------------------------------------------
+
+[data-theme="dark"] {
+  .notification-item-full.unread {
+    background: linear-gradient(
+      90deg,
+      rgba(99, 102, 241, 0.1) 0%,
+      transparent 100%
+    );
+  }
+  
+  .notification-item-icon {
+    box-shadow: none;
+    
+    .notification-item-full.unread & {
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.4);
+    }
+  }
+}
+
+// =============================================================================
+// Notification Preferences Modal - Premium Glassmorphism
+// =============================================================================
+
+.notification-preferences {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.preferences-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 20px;
+  text-align: center;
+  
+  p {
+    font-size: 14px;
+    color: var(--theme-text-muted);
+    margin: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Preference Section Cards
+// -----------------------------------------------------------------------------
+
+.preferences-section {
+  @extend %glass-card-notifications;
+  padding: 24px;
+  border-radius: 16px;
+  
+  &:hover {
+    transform: none;
+  }
+}
+
+.preferences-section-title {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--theme-text-primary);
+}
+
+.preferences-section-description {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  color: var(--theme-text-muted);
+}
+
+// -----------------------------------------------------------------------------
+// Preferences List
+// -----------------------------------------------------------------------------
+
+.preferences-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// -----------------------------------------------------------------------------
+// Toggle Item - Mini Glass Card
+// -----------------------------------------------------------------------------
+
+.preference-toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--theme-glass-bg);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 14px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  
+  &:hover {
+    background: var(--theme-glass-hover-bg);
+    border-color: rgba(99, 102, 241, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    
+    &:hover {
+      transform: none;
+      background: var(--theme-glass-bg);
+      border-color: var(--theme-glass-border);
+    }
+  }
+}
+
+.preference-toggle-icon {
+  @include flex-center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08));
+  color: var(--color-primary);
+  
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.preference-toggle-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.preference-toggle-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  margin-bottom: 2px;
+}
+
+.preference-toggle-description {
+  font-size: 13px;
+  color: var(--theme-text-muted);
+  line-height: 1.4;
+}
+
+// -----------------------------------------------------------------------------
+// Toggle Switch - Premium Animated
+// -----------------------------------------------------------------------------
+
+.toggle-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    
+    &:checked + .toggle-slider {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      
+      &::before {
+        transform: translateX(22px);
+        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+      }
+    }
+    
+    &:disabled + .toggle-slider {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    &:focus + .toggle-slider {
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+  }
+}
+
+.toggle-slider {
+  position: relative;
+  width: 50px;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 50px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Preferences Actions - Sticky Footer
+// -----------------------------------------------------------------------------
+
+.preferences-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--theme-glass-border);
+  
+  .btn {
+    min-width: 120px;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border: none;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+    
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: rgba(99, 102, 241, 0.4);
+      box-shadow: none;
+    }
+  }
+  
+  .btn-ghost {
+    background: var(--theme-glass-bg);
+    border: 1px solid var(--theme-glass-border);
+    
+    &:hover {
+      background: var(--theme-glass-hover-bg);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 10px;
+    
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Mobile Full-Screen Bottom Sheet
+// -----------------------------------------------------------------------------
+
+@media (max-width: 640px) {
+  .modal.notification-preferences-modal {
+    .modal-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 24px 24px 0 0;
+      animation: slideUpSheet 0.3s ease;
+    }
+    
+    .modal-content {
+      max-height: calc(90vh - 120px);
+      overflow-y: auto;
+    }
+  }
+  
+  .preference-toggle-item {
+    padding: 14px 12px;
+    gap: 12px;
+  }
+  
+  .preference-toggle-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .preferences-section {
+    padding: 20px 16px;
+  }
+}
+
+@keyframes slideUpSheet {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Permission Warning Helper Text
+// -----------------------------------------------------------------------------
+
+.preference-permission-warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 10px;
+  font-size: 12px;
+  color: #f59e0b;
+  
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+// Dark mode overrides for preferences
+[data-theme="dark"] {
+  .toggle-slider {
+    background: rgba(255, 255, 255, 0.15);
+    
+    &::before {
+      background: rgba(255, 255, 255, 0.95);
+    }
+  }
+  
+  .preference-toggle-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}

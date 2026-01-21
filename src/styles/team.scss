@@ -1,0 +1,1252 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// =============================================================================
+// Team Page - Premium Enterprise SaaS Team Management Design
+// STRICT HARD GLASSMORPHISM IMPLEMENTATION - FINAL POLISH
+// =============================================================================
+
+:root {
+    // Light Mode Strict Values
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --glass-blur: blur(18px) saturate(140%);
+    --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --glass-radius: 16px;
+}
+
+[data-theme="dark"] {
+    // Dark Mode Strict Values
+    --glass-bg: rgba(20, 20, 30, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.35); // Kept visible as requested
+    --glass-blur: blur(18px) saturate(140%);
+    --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+// Reusable Mixin for Hard Glass
+@mixin hard-glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--glass-radius);
+}
+
+.team-page {
+    padding: 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    @media (max-width: 768px) {
+        padding: 20px 16px;
+    }
+}
+
+// =============================================================================
+// Page Header
+// =============================================================================
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+
+    @media (max-width: 640px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        
+        .page-header-content {
+            width: 100%;
+        }
+        
+        button {
+            width: 100%; // Invite button full width on mobile
+        }
+    }
+}
+
+.page-header-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.page-title {
+    margin: 0 0 6px 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--theme-text-primary);
+    letter-spacing: -0.5px;
+
+    @media (max-width: 768px) {
+        font-size: 28px;
+    }
+}
+
+.page-subtitle {
+    margin: 0;
+    font-size: 16px;
+    color: var(--theme-text-secondary);
+    font-weight: 500;
+}
+
+// =============================================================================
+// =============================================================================
+// Filters Bar - Responsive & Glassy
+// =============================================================================
+
+.filters-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+}
+
+// Left side now contains search + filter dropdown together per requirement
+.filters-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 2; // Take more space
+    min-width: 0; 
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+}
+
+.filters-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        justify-content: space-between; // Space out toggle buttons if needed
+    }
+}
+
+.search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1; 
+    max-width: 480px; // not full screen on desktop
+    min-width: 280px;
+
+    @media (max-width: 768px) {
+        max-width: 100%; // full width on mobile
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--theme-text-muted);
+    pointer-events: none;
+    width: 20px;
+    height: 20px;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 16px 12px 48px !important;
+    font-size: 15px;
+    color: var(--theme-text-primary);
+    @include hard-glass;
+    border-radius: 999px !important; // Pill style
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    outline: none;
+    height: 48px; // Explicit height for alignment
+
+    &::placeholder {
+        color: var(--theme-text-muted);
+        opacity: 0.8;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.35);
+        border-color: rgba(255, 255, 255, 0.5);
+        [data-theme="dark"] & {
+            background: rgba(40, 40, 60, 0.65);
+             border-color: rgba(255, 255, 255, 0.4);
+        }
+    }
+
+    &:focus {
+        border-color: var(--theme-primary);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+        background: var(--glass-bg);
+    }
+}
+
+// Filter Toggle Button (Glassy Blue)
+.btn-filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--theme-text-primary);
+    background: rgba(255, 255, 255, 0.2); // Light glass default
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap; // Don't wrap text
+    
+    // Hover state
+    &:hover {
+        background: rgba(99, 102, 241, 0.15); // Light tint
+        border-color: #6366f1;
+        color: #6366f1;
+    }
+    
+    // Active state (Primary Blue Glass)
+    &.active {
+        background: #6366f1;
+        color: #ffffff;
+        border-color: #6366f1;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        
+        // Remove glass effect when fully solid active, or keep subtle
+        // The image shows a solid-ish blue button
+    }
+    
+    [data-theme="dark"] & {
+        background: rgba(20, 20, 30, 0.6);
+        &:hover { background: rgba(99, 102, 241, 0.25); }
+        &.active { background: #6366f1; color: white; }
+    }
+}
+
+// =============================================================================
+// Expandable Filter Panel (Reference Image Match)
+// =============================================================================
+
+.filter-panel {
+    width: 100%;
+    margin-bottom: 32px;
+    padding: 24px;
+    @include hard-glass;
+    border-radius: 16px;
+    animation: slideDown 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-origin: top;
+    
+    // Additional glass override to ensure it matches
+    background: rgba(255, 255, 255, 0.4) !important; // Slightly more opaque for inputs
+    [data-theme="dark"] & {
+         background: rgba(20, 20, 30, 0.65) !important;
+    }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px) scaleY(0.95); }
+    to { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); // 2 Columns for clean look
+    gap: 24px;
+    max-width: 800px;
+    margin: 0 auto; // Center the filters
+    
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.filter-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    
+    label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--theme-text-secondary);
+        letter-spacing: 0.5px;
+        margin-left: 4px;
+    }
+    
+    .form-control {
+        width: 100%;
+        height: 48px;
+        padding: 0 16px;
+        border-radius: 10px; // Slightly less rounded than pill
+        border: 1px solid rgba(255,255,255,0.4) !important; 
+        background: rgba(255,255,255,0.2) !important;
+        color: var(--theme-text-primary);
+        font-size: 14px;
+        font-weight: 500;
+        outline: none;
+        transition: all 0.2s ease;
+        
+        [data-theme="dark"] & {
+            border-color: rgba(255,255,255,0.2) !important;
+            background: rgba(0,0,0,0.2) !important;
+        }
+        
+        &:focus {
+            background: var(--glass-bg) !important;
+            border-color: var(--theme-primary) !important;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+    }
+    
+    // Date inputs
+    input[type="date"] {
+        // Ensure calendar icon is visible/styled if possible, otherwise native is fine
+        &::-webkit-calendar-picker-indicator {
+            opacity: 0.6;
+            cursor: pointer;
+            [data-theme="dark"] & { filter: invert(1); }
+        }
+    }
+}
+
+// ... existing view-toggle styles ...
+
+// ... existing view-toggle styles ...
+
+// =============================================================================
+// Badges (Pill Styling)
+// =============================================================================
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px; // Slightly more padding
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--theme-text-primary);
+    backdrop-filter: blur(4px);
+    white-space: nowrap; // Prevent text clipping/wrapping
+    flex-shrink: 0;
+
+    &.owner {
+        background: rgba(139, 92, 246, 0.15);
+        color: #8b5cf6;
+        border-color: rgba(139, 92, 246, 0.3);
+    }
+}
+
+.status-badge-user {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    
+    // Status Color System
+    &.active {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10b981; // Green
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    &.inactive {
+        background: rgba(148, 163, 184, 0.15);
+        color: #94a3b8; // Muted Gray
+        border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    
+    &.pending {
+        background: rgba(245, 158, 11, 0.15);
+        color: #f59e0b; // Amber
+        border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    
+    &.blocked {
+        background: rgba(239, 68, 68, 0.15);
+        color: #ef4444; // Red
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    
+    &.completed {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10b981; // Green
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    
+    &.inprogress {
+         background: rgba(59, 130, 246, 0.15);
+         color: #3b82f6; // Blue
+         border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+}
+
+.view-toggle {
+    display: flex;
+    @include hard-glass;
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.view-toggle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--theme-text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.15);
+        color: var(--theme-text-primary);
+    }
+
+    &.active {
+        background: rgba(255, 255, 255, 0.35); // Stronger active background
+        color: var(--theme-primary);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2); // Glow effect
+        border: 1px solid rgba(255, 255, 255, 0.5); // Highlight border
+
+        [data-theme="dark"] & {
+             background: rgba(139, 92, 246, 0.25); // Purple tint for dark mode
+             color: #a78bfa;
+             border-color: rgba(139, 92, 246, 0.4);
+             box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+        }
+    }
+}
+
+// =============================================================================
+// Team Content Container
+// =============================================================================
+
+.team-content {
+    @include hard-glass;
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 400px;
+    
+    // Use !important if necessary to override any inline styles or defaults
+    background: var(--glass-bg) !important;
+    border-color: var(--glass-border) !important;
+
+    @media (max-width: 768px) {
+        padding: 16px;
+        border-radius: 12px;
+    }
+}
+
+// =============================================================================
+// Team Grid & List Layouts
+// =============================================================================
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+
+    @media (max-width: 640px) {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+.team-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+// =============================================================================
+// NEW: List Table View (Tabular Layout)
+// =============================================================================
+
+.team-list-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+}
+
+.list-header {
+    display: grid;
+    grid-template-columns: 60px 1.5fr 2fr 1fr 1fr 80px;
+    gap: 16px;
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom: 2px solid var(--glass-border);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--theme-text-secondary);
+    letter-spacing: 0.5px;
+    
+    [data-theme="dark"] & {
+        background: rgba(0, 0, 0, 0.2);
+    }
+    
+    @media (max-width: 992px) {
+        grid-template-columns: 60px 2fr 1.5fr 100px;
+        .cell-email { display: none; }
+        .cell-status { display: none; }
+    }
+    
+    @media (max-width: 640px) {
+        grid-template-columns: 50px 1fr auto;
+        .cell-email { display: none; }
+        .cell-role { display: none; }
+        .cell-status { display: none; }
+    }
+}
+
+.list-row {
+    display: grid;
+    grid-template-columns: 60px 1.5fr 2fr 1fr 1fr 80px;
+    gap: 16px;
+    padding: 16px 20px;
+    align-items: center;
+    background: var(--glass-bg);
+    border-bottom: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+        background: rgba(255, 255, 255, 0.35);
+        transform: translateX(4px);
+        
+        [data-theme="dark"] & {
+            background: rgba(40, 40, 60, 0.7);
+        }
+    }
+    
+    &.inactive {
+        opacity: 0.6;
+    }
+    
+    &:last-child {
+        border-bottom: none;
+    }
+    
+    @media (max-width: 992px) {
+        grid-template-columns: 60px 2fr 1.5fr 100px;
+        .cell-email { display: none; }
+        .cell-status { display: none; }
+    }
+    
+    @media (max-width: 640px) {
+        grid-template-columns: 50px 1fr auto;
+        padding: 12px 16px;
+        .cell-email { display: none; }
+        .cell-role { display: none; }
+        .cell-status { display: none; }
+    }
+}
+
+.list-cell {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--theme-text-primary);
+    
+    &.cell-avatar {
+        justify-content: center;
+    }
+    
+    &.cell-name {
+        font-weight: 600;
+    }
+    
+    &.cell-email {
+        color: var(--theme-text-secondary);
+        font-size: 13px;
+    }
+    
+    &.cell-role {
+        justify-content: flex-start;
+    }
+    
+    &.cell-status {
+        justify-content: center;
+    }
+    
+    &.cell-actions {
+        justify-content: flex-end;
+    }
+}
+
+// Small avatar for list view
+.user-avatar-small {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    
+    .user-avatar-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--glass-border);
+    }
+    
+    .user-avatar-placeholder {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--theme-primary), #4f46e5);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        border: 2px solid var(--glass-border);
+    }
+    
+    .user-status-indicator {
+        position: absolute;
+        bottom: 0px;
+        right: 0px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        
+        [data-theme="dark"] & { border-color: #1e293b; }
+        
+        &.active { background: #10b981; }
+        &.inactive { background: #94a3b8; }
+    }
+}
+
+// =============================================================================
+// NEW: Role Badges for List View (Color-Coded)
+// =============================================================================
+
+.role-badge-list {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    
+    svg {
+        width: 14px;
+        height: 14px;
+    }
+    
+    // Owner - Purple/Violet
+    &.owner {
+        background: rgba(139, 92, 246, 0.15);
+        color: #8b5cf6;
+        border-color: rgba(139, 92, 246, 0.3);
+        
+        [data-theme="dark"] & {
+            background: rgba(139, 92, 246, 0.2);
+            color: #a78bfa;
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+    }
+    
+    // Admin - Blue
+    &.admin {
+        background: rgba(59, 130, 246, 0.15);
+        color: #3b82f6;
+        border-color: rgba(59, 130, 246, 0.3);
+        
+        [data-theme="dark"] & {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+    }
+    
+    // Manager - Gray
+    &.manager {
+        background: rgba(107, 114, 128, 0.15);
+        color: #6b7280;
+        border-color: rgba(107, 114, 128, 0.3);
+        
+        [data-theme="dark"] & {
+            background: rgba(156, 163, 175, 0.2);
+            color: #9ca3af;
+            border-color: rgba(156, 163, 175, 0.3);
+        }
+    }
+    
+    // Member - Green
+    &.member {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10b981;
+        border-color: rgba(16, 185, 129, 0.3);
+        
+        [data-theme="dark"] & {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+    }
+    
+    // Viewer - Slate/Muted
+    &.viewer {
+        background: rgba(148, 163, 184, 0.15);
+        color: #64748b;
+        border-color: rgba(148, 163, 184, 0.3);
+        
+        [data-theme="dark"] & {
+            background: rgba(148, 163, 184, 0.2);
+            color: #94a3b8;
+            border-color: rgba(148, 163, 184, 0.3);
+        }
+    }
+}
+
+// Status badge for list view
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    
+    &.active {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    
+    &.inactive {
+        background: rgba(148, 163, 184, 0.15);
+        color: #94a3b8;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+}
+
+
+// =============================================================================
+// User Card Styling
+// =============================================================================
+
+.user-card {
+    @include hard-glass;
+    border-radius: 16px; // Match radius
+    padding: 20px; // More padding
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: visible; // Allow dropdown to flow out
+
+    // Grid View Specifics
+    .team-grid & {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    // List View Specifics
+    .team-list & {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 24px;
+        
+        .user-card-header {
+            margin-bottom: 0;
+            flex: 1;
+        }
+
+        .user-card-body {
+            flex-direction: row;
+            align-items: center;
+            gap: 24px;
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+            flex: 2;
+            justify-content: flex-end;
+            margin-right: 24px;
+        }
+
+        .user-meta {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            
+            .user-card-body {
+                width: 100%;
+                justify-content: space-between;
+                margin-right: 0;
+                padding-top: 12px;
+                border-top: 1px solid var(--glass-border);
+            }
+        }
+    }
+
+    &:hover {
+        transform: scale(1.02); // Strict Requirement
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        border-color: rgba(255, 255, 255, 0.6);
+        z-index: 5; // Lift above usage
+        
+        [data-theme="dark"] & {
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+    }
+
+    &.inactive {
+        opacity: 0.85;
+        background: rgba(0, 0, 0, 0.02);
+        [data-theme="dark"] & {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    }
+}
+
+.user-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    position: relative;
+    width: 44px;
+    height: 44px;
+
+    .user-avatar-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--glass-border);
+    }
+
+    .user-avatar-placeholder {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--theme-primary), #4f46e5);
+        color: white; // Always white text on colored bg
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 600;
+        border: 2px solid var(--glass-border);
+    }
+
+    .user-status-indicator {
+        position: absolute;
+        bottom: 0px;
+        right: 0px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid #fff; // Contrast ring
+        [data-theme="dark"] & { border-color: #1e293b; }
+
+        &.active { background: #10b981; }
+        &.inactive { background: #94a3b8; }
+    }
+}
+
+.user-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.user-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--theme-text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-email {
+    margin: 0;
+    font-size: 13px;
+    color: var(--theme-text-secondary);
+}
+
+.user-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    
+    // Grid View separator
+    .team-grid & {
+        padding-top: 12px;
+        border-top: 1px solid var(--glass-border);
+    }
+}
+
+.user-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.user-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--theme-text-muted);
+
+    svg {
+        width: 14px;
+        height: 14px;
+        opacity: 0.8;
+    }
+}
+
+// =============================================================================
+// Badges (Pill Styling)
+// =============================================================================
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--theme-text-primary);
+    backdrop-filter: blur(4px);
+
+    &.owner {
+        background: rgba(139, 92, 246, 0.15);
+        color: #8b5cf6;
+        border-color: rgba(139, 92, 246, 0.3);
+    }
+}
+
+.status-badge-user {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    
+    &.active {
+        background: rgba(16, 185, 129, 0.15);
+        color: #10b981;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    &.inactive {
+        background: rgba(239, 68, 68, 0.15); // Red background
+        color: #ef4444; // Red text
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+}
+
+// =============================================================================
+// Action Menu (Dropdown) -> Glassy
+// =============================================================================
+
+.user-action-menu-container {
+    position: relative;
+    z-index: 20; // Ensure visible above other elements
+    
+    .action-trigger {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        color: var(--theme-text-muted);
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+
+        &:hover, &:focus {
+            background: rgba(255, 255, 255, 0.2);
+             [data-theme="dark"] & { background: rgba(255, 255, 255, 0.1); }
+            color: var(--theme-text-primary);
+        }
+    }
+}
+
+.action-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    width: 200px;
+    
+    // FORCE GLASS ON DROPDOWN
+    @include hard-glass;
+    background: var(--glass-bg); // Reinforce
+    
+    border-radius: 12px;
+    padding: 6px;
+    animation: fadeIn 0.1s ease-out;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    
+    // Override strict white backgrounds in dark mode if present
+    [data-theme="dark"] & {
+         background: rgba(20, 20, 30, 0.85); // Slightly more opaque for readability
+    }
+
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 13px;
+        color: var(--theme-text-primary);
+        background: none;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.1s ease;
+        font-weight: 500;
+
+        svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.2);
+            [data-theme="dark"] & { background: rgba(255, 255, 255, 0.1); }
+            padding-left: 16px; // Slight shift effect
+        }
+
+        &.danger {
+            color: #ef4444;
+            &:hover {
+                background: rgba(239, 68, 68, 0.1);
+            }
+        }
+    }
+}
+
+// =============================================================================
+// Invite Modal Styling (Specific Overrides)
+// =============================================================================
+
+.invite-form {
+    padding: 8px;
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-control {
+        @include hard-glass;
+        color: var(--theme-text-primary);
+        border-radius: 10px;
+        padding: 12px 16px;
+        transition: all 0.2s ease;
+        width: 100%;
+
+        &:focus {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: var(--theme-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+             [data-theme="dark"] & { background: rgba(30, 30, 45, 0.8); }
+        }
+
+        &::placeholder {
+            color: var(--theme-text-muted);
+        }
+        
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    .form-label {
+        color: var(--theme-text-primary);
+        font-weight: 600;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        
+        svg {
+            color: var(--theme-primary);
+        }
+    }
+
+    .form-text {
+        color: var(--theme-text-secondary);
+        font-size: 12px;
+        margin-top: 6px;
+    }
+    
+    .invite-form-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 32px;
+    }
+}
+
+// =============================================================================
+// Empty State
+// =============================================================================
+
+.empty-state {
+    margin: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 400px;
+    padding: 60px 40px;
+    border-radius: 24px;
+    
+    @include hard-glass;
+
+    .empty-state-icon {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.05));
+        color: var(--theme-primary);
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+        
+        svg {
+            width: 32px;
+            height: 32px;
+        }
+    }
+
+    .empty-state-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--theme-text-primary);
+        margin: 0;
+    }
+
+    .empty-state-description {
+        color: var(--theme-text-secondary);
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0;
+    }
+}
+
+// =============================================================================
+// Strict Glass Modal Override
+// =============================================================================
+
+.glass-modal {
+    // Override common modal background
+    // We assume .glass-modal is applied to the modal-custom container
+    
+    background: transparent !important; 
+    box-shadow: none !important;
+    border: none !important;
+
+    // The actual dialog content
+    // Note: Modal.tsx structure: .modal-custom -> children
+    // If we passed className to Modal, it ends up on .modal-custom
+    // But modal-custom usually IS the dialog.
+    // If modal-custom has the background, this overrides it.
+    
+    @include hard-glass;
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    
+    // Headers and footers inside might need transparency
+    .modal-header-custom, 
+    .modal-footer-custom {
+        background: transparent !important;
+        border-color: var(--glass-border) !important;
+    }
+    
+    .modal-title {
+        color: var(--theme-text-primary);
+    }
+    
+    .modal-close-btn {
+        color: var(--theme-text-muted);
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--theme-text-primary);
+        }
+    }
+    
+    // Ensure form controls inside modal are also glassy
+    .form-control {
+        @include hard-glass;
+        color: var(--theme-text-primary) !important;
+        
+        &:focus {
+            border-color: var(--theme-primary) !important;
+        }
+    }
+}

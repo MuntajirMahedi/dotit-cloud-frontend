@@ -1,0 +1,1012 @@
+/* ===========================================================================
+   Authentication Pages - Premium SaaS Design System
+   =========================================================================== 
+   
+   Unified design across:
+   - Login Page (input + OTP steps)
+   - Workspace Selector
+   - Workspace Creator Modal
+   
+   Design Principles:
+   - NO white backgrounds (gradients only)
+   - NO decorative elements (bubbles/particles)
+   - Glassmorphic cards with backdrop-filter
+   - Black text (light) / White text (dark)
+   - Violet accent color (#8b5cf6 / #a78bfa)
+   - Premium, minimal, clean aesthetic
+*/
+
+/* ---------------------------------------------------------------------------
+   Form Labels & Inputs
+   --------------------------------------------------------------------------- */
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--auth-text-secondary);
+  letter-spacing: 0;
+}
+
+.form-control {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--auth-text-primary);
+  background: var(--auth-input-bg);
+  border: 1.5px solid var(--auth-input-border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+}
+
+.form-control::placeholder {
+  color: var(--auth-text-muted);
+  opacity: 0.7;
+}
+
+.form-control:hover:not(:disabled):not(:focus) {
+  border-color: var(--auth-input-focus-border);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--auth-input-focus-border);
+  box-shadow: 0 0 0 4px var(--auth-accent-light);
+}
+
+.form-control.is-invalid {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.form-control:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.invalid-feedback {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #dc2626;
+}
+
+.text-muted {
+  color: var(--auth-text-muted) !important;
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+
+.btn-primary {
+  width: 100%;
+  height: 54px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, var(--auth-accent) 0%, var(--auth-accent-hover) 100%);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px var(--auth-accent-light);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--auth-accent-light);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px var(--auth-accent-light);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline-secondary,
+.btn-outline-primary {
+  width: 100%;
+  height: 52px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--auth-text-secondary);
+  background: var(--auth-input-bg);
+  border: 1.5px solid var(--auth-input-border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-outline-primary {
+  color: var(--auth-accent);
+  border-color: var(--auth-accent);
+}
+
+.btn-outline-secondary:hover:not(:disabled),
+.btn-outline-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--auth-accent);
+  border-color: var(--auth-accent);
+  color: white;
+  box-shadow: 0 4px 14px var(--auth-accent-light);
+}
+
+.btn-outline-secondary:disabled,
+.btn-outline-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-link {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--auth-accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-link:hover {
+  color: var(--auth-accent-hover);
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------------------
+   OTP Inputs
+   --------------------------------------------------------------------------- */
+
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 32px 0;
+}
+
+.otp-input {
+  width: 56px;
+  height: 64px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--auth-text-primary);
+  background: var(--auth-input-bg);
+  border: 1.5px solid var(--auth-input-border);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.otp-input:focus {
+  outline: none;
+  border-color: var(--auth-input-focus-border);
+  transform: scale(1.05);
+  box-shadow: 0 0 0 4px var(--auth-accent-light);
+}
+
+.otp-input.is-invalid {
+  border-color: #ef4444;
+}
+
+.otp-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.otp-countdown {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: var(--auth-text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Workspace Selector Styles - Premium Glassmorphism
+   --------------------------------------------------------------------------- */
+
+.workspace-selector {
+  width: 100%;
+}
+
+.workspace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.workspace-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 22px 24px;
+  /* Ultra Premium Glassmorphism - Multi-layered translucent effect */
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.08) 0%, 
+      rgba(255, 255, 255, 0.02) 50%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  backdrop-filter: blur(30px) saturate(150%);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  /* Premium floating shadow */
+  box-shadow: 
+    0 8px 32px -8px rgba(0, 0, 0, 0.12),
+    0 4px 16px -4px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Shimmer reflection layer */
+.workspace-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 55%,
+    transparent 60%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.workspace-card:hover::before {
+  opacity: 1;
+}
+
+.workspace-card:hover {
+  /* Hover: Elevated with accent glow bloom */
+  transform: translateY(-4px) scale(1.01);
+  border-color: var(--auth-accent);
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.12) 0%, 
+      rgba(255, 255, 255, 0.04) 50%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+  backdrop-filter: blur(35px) saturate(160%);
+  -webkit-backdrop-filter: blur(35px) saturate(160%);
+  box-shadow: 
+    0 24px 48px -12px var(--auth-accent-light),
+    0 12px 24px -8px rgba(0, 0, 0, 0.15),
+    0 0 0 1.5px var(--auth-accent),
+    0 0 40px -10px var(--auth-accent-light);
+}
+
+.workspace-card:active {
+  /* Pressed: Glass pressed inward effect */
+  transform: translateY(0) scale(0.99);
+  box-shadow: 
+    inset 0 3px 12px rgba(0, 0, 0, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.04) 0%, 
+      rgba(255, 255, 255, 0.01) 100%
+    );
+}
+
+.workspace-avatar {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Premium frosted gradient badge */
+  background: 
+    linear-gradient(135deg, var(--auth-accent) 0%, var(--auth-accent-hover) 100%);
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  position: relative;
+  /* Rich depth with accent glow */
+  box-shadow: 
+    0 6px 20px -4px var(--auth-accent-light),
+    0 4px 8px -2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Avatar inner highlight */
+.workspace-avatar::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.15) 0%, 
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+.workspace-card:hover .workspace-avatar {
+  /* Pulsing glow on hover */
+  transform: scale(1.08);
+  box-shadow: 
+    0 10px 30px -6px var(--auth-accent-light),
+    0 6px 12px -4px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 0 25px -5px var(--auth-accent);
+}
+
+.workspace-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.workspace-name {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--auth-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.workspace-role {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--auth-text-muted);
+  letter-spacing: 0.01em;
+  opacity: 0.9;
+}
+
+.workspace-arrow {
+  color: var(--auth-text-muted);
+  flex-shrink: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.7;
+}
+
+.workspace-card:hover .workspace-arrow {
+  /* Smooth slide + color shift */
+  transform: translateX(6px);
+  color: var(--auth-accent);
+  opacity: 1;
+}
+
+.workspace-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.workspace-manage {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-manage-workspace {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--auth-text-secondary);
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.06) 0%, 
+      rgba(255, 255, 255, 0.02) 100%
+    );
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-manage-workspace:hover {
+  color: var(--auth-text-primary);
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.1) 0%, 
+      rgba(255, 255, 255, 0.04) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.workspace-empty {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.empty-state {
+  margin-bottom: 36px;
+}
+
+.empty-state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.08) 0%, 
+      rgba(255, 255, 255, 0.02) 100%
+    );
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--auth-accent);
+  box-shadow: 
+    0 8px 24px -8px var(--auth-accent-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.empty-state-description {
+  font-size: 15px;
+  font-weight: 450;
+  color: var(--auth-text-muted);
+  line-height: 1.7;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Workspace Creator Modal - Premium Glassmorphism
+   Uses same --auth-* variables as Login/OTP pages for automatic theme switching
+   --------------------------------------------------------------------------- */
+
+.modal-backdrop-custom {
+  /* Full viewport overlay - prevents scroll */
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  transform: none !important;
+  /* Background blur - same as Login/OTP page overlay effect */
+  background: var(--auth-bg-vignette);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 9999 !important;
+  overflow: hidden;
+  /* Animation */
+  animation: backdropFadeIn 0.25s ease-out;
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-custom {
+  /* CENTER using fixed + translate */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Responsive size */
+  width: 90%;
+  max-width: 480px;
+  /* Glassmorphism - using theme variables */
+  background: var(--auth-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--auth-glass-border);
+  border-radius: 20px;
+  /* Shadow - using theme variable */
+  box-shadow: var(--auth-glass-shadow);
+  z-index: 10000;
+  overflow: hidden;
+  /* Animation */
+  animation: modalScaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.modal-header-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px 18px;
+  border-bottom: 1px solid var(--auth-glass-border);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--auth-text-primary);
+}
+
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--auth-input-bg);
+  border: 1px solid var(--auth-glass-border);
+  border-radius: 10px;
+  color: var(--auth-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+  background: var(--auth-accent-light);
+  border-color: var(--auth-input-focus-border);
+  color: var(--auth-text-primary);
+}
+
+.modal-body-custom {
+  padding: 24px;
+}
+
+.modal-footer-custom {
+  display: flex;
+  gap: 12px;
+  padding: 18px 24px 24px;
+  border-top: 1px solid var(--auth-glass-border);
+}
+
+.modal-footer-custom .btn-outline-secondary,
+.modal-footer-custom .btn-primary {
+  flex: 1;
+}
+
+/* Ghost glass cancel button in modal - uses theme variables */
+.modal-footer-custom .btn-outline-secondary {
+  background: var(--auth-input-bg);
+  border: 1px solid var(--auth-input-border);
+}
+
+.modal-footer-custom .btn-outline-secondary:hover:not(:disabled) {
+  background: var(--auth-accent-light);
+  border-color: var(--auth-input-focus-border);
+}
+
+/* Primary button glow effect in modal */
+.modal-footer-custom .btn-primary {
+  box-shadow: 
+    0 8px 24px -6px var(--auth-accent-light),
+    0 0 0 1px var(--auth-glass-border) inset;
+}
+
+.modal-footer-custom .btn-primary:hover:not(:disabled) {
+  box-shadow: 
+    0 12px 32px -8px var(--auth-accent-light),
+    0 0 30px -10px var(--auth-accent),
+    0 0 0 1px var(--auth-glass-border) inset;
+}
+
+/* Modal input fields - uses same styling as Login/OTP inputs */
+.modal-body-custom .form-control {
+  background: var(--auth-input-bg);
+  border: 1.5px solid var(--auth-input-border);
+  border-radius: 12px;
+  color: var(--auth-text-primary);
+}
+
+.modal-body-custom .form-control:focus {
+  border-color: var(--auth-input-focus-border);
+  box-shadow: 0 0 0 4px var(--auth-accent-light);
+  outline: none;
+}
+
+.modal-body-custom .form-control::placeholder {
+  color: var(--auth-text-muted);
+  opacity: 0.7;
+}
+
+.form-helper-text {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--auth-text-muted);
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------------------
+   Loading State
+   --------------------------------------------------------------------------- */
+
+.auth-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--auth-accent-light);
+  border-top-color: var(--auth-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  box-shadow: 0 0 20px -5px var(--auth-accent-light);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner-border {
+  border-width: 2px;
+}
+
+.spinner-border-sm {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive Design
+   --------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  .form-control,
+  .btn-primary,
+  .btn-outline-secondary,
+  .btn-outline-primary {
+    height: 50px;
+    font-size: 16px; /* Prevent iOS zoom */
+  }
+
+  .otp-inputs {
+    gap: 8px;
+  }
+
+  .otp-input {
+    width: 48px;
+    height: 56px;
+    font-size: 20px;
+  }
+
+  .workspace-card {
+    padding: 18px 20px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+
+  .workspace-card::before {
+    display: none;
+  }
+
+  .workspace-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+    border-radius: 12px;
+  }
+
+  .workspace-name {
+    font-size: 15px;
+  }
+
+  .workspace-role {
+    font-size: 12px;
+  }
+
+  .modal-custom {
+    margin: 0;
+    max-width: none;
+    border-radius: 24px;
+  }
+
+  .modal-header-custom {
+    padding: 22px 22px 16px;
+  }
+
+  .modal-body-custom {
+    padding: 22px;
+  }
+
+  .modal-footer-custom {
+    padding: 16px 22px 22px;
+    flex-direction: column;
+  }
+
+  .modal-footer-custom .btn-outline-secondary,
+  .modal-footer-custom .btn-primary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 641px) {
+  .otp-input {
+    width: 54px;
+    height: 62px;
+  }
+
+  .workspace-card {
+    padding: 20px 22px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Theme-Specific Enhancements - Light & Dark Mode
+   --------------------------------------------------------------------------- */
+
+/* ==========================================================================
+   LIGHT THEME - Frosted White Glass with Premium Contrast
+   ========================================================================== */
+
+:root[data-theme="light"] .workspace-card {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.45) 0%, 
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(255, 255, 255, 0.35) 100%
+    );
+  border-color: rgba(148, 163, 184, 0.35);
+  box-shadow: 
+    0 8px 32px -8px rgba(0, 0, 0, 0.1),
+    0 4px 16px -4px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+:root[data-theme="light"] .workspace-card:hover {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.6) 0%, 
+      rgba(255, 255, 255, 0.35) 50%,
+      rgba(255, 255, 255, 0.5) 100%
+    );
+  border-color: var(--auth-accent);
+  box-shadow: 
+    0 24px 56px -12px rgba(124, 58, 237, 0.18),
+    0 12px 28px -8px rgba(0, 0, 0, 0.08),
+    0 0 0 1.5px var(--auth-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme="light"] .workspace-card:active {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.35) 0%, 
+      rgba(255, 255, 255, 0.15) 100%
+    );
+}
+
+/* Light mode workspace text - HIGH CONTRAST */
+:root[data-theme="light"] .workspace-name {
+  color: #0B0F1A;
+  font-weight: 630;
+}
+
+:root[data-theme="light"] .workspace-role {
+  color: #475569;
+  font-weight: 500;
+}
+
+:root[data-theme="light"] .workspace-arrow {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .workspace-card:hover .workspace-arrow {
+  color: var(--auth-accent);
+}
+
+/* Light mode manage button */
+:root[data-theme="light"] .btn-manage-workspace {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.5) 0%, 
+      rgba(255, 255, 255, 0.25) 100%
+    );
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #334155;
+}
+
+:root[data-theme="light"] .btn-manage-workspace:hover {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.7) 0%, 
+      rgba(255, 255, 255, 0.4) 100%
+    );
+  border-color: rgba(148, 163, 184, 0.5);
+  color: #0f172a;
+}
+
+/* Light mode empty state */
+:root[data-theme="light"] .empty-state-icon {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.6) 0%, 
+      rgba(255, 255, 255, 0.3) 100%
+    );
+  border-color: rgba(148, 163, 184, 0.3);
+  box-shadow: 
+    0 8px 24px -8px rgba(124, 58, 237, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ---------------------------------------------------------------------------
+   Light Mode Modal Overrides
+   Only overriding backgrounds for proper light glass effect
+   --------------------------------------------------------------------------- */
+
+:root[data-theme="light"] .modal-backdrop-custom {
+  /* Light frosted overlay - dims page slightly */
+  background: rgba(148, 163, 184, 0.3);
+}
+
+:root[data-theme="light"] .modal-custom {
+  /* Light glass - more opaque white for readability */
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================================================
+   DARK THEME - Neon Glow Premium SaaS Look
+   ========================================================================== */
+
+:root[data-theme="dark"] .workspace-card {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.05) 0%, 
+      rgba(255, 255, 255, 0.01) 50%,
+      rgba(255, 255, 255, 0.03) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .workspace-card:hover {
+  background: 
+    linear-gradient(135deg, 
+      rgba(167, 139, 250, 0.1) 0%, 
+      rgba(255, 255, 255, 0.03) 50%,
+      rgba(167, 139, 250, 0.06) 100%
+    );
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow: 
+    0 24px 56px -12px rgba(167, 139, 250, 0.28),
+    0 12px 28px -8px rgba(0, 0, 0, 0.3),
+    0 0 0 1.5px rgba(167, 139, 250, 0.5),
+    0 0 50px -15px rgba(167, 139, 250, 0.2);
+}
+
+:root[data-theme="dark"] .workspace-card:active {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.03) 0%, 
+      rgba(255, 255, 255, 0.01) 100%
+    );
+}
+
+/* Dark mode workspace text - BRIGHT & READABLE */
+:root[data-theme="dark"] .workspace-name {
+  color: #F5F7FA;
+  font-weight: 620;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] .workspace-role {
+  color: #94a3b8;
+  font-weight: 480;
+}
+
+:root[data-theme="dark"] .workspace-arrow {
+  color: #64748b;
+}
+
+:root[data-theme="dark"] .workspace-card:hover .workspace-arrow {
+  color: #a78bfa;
+}
+
+/* Dark mode manage button */
+:root[data-theme="dark"] .btn-manage-workspace {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.05) 0%, 
+      rgba(255, 255, 255, 0.02) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+}
+
+:root[data-theme="dark"] .btn-manage-workspace:hover {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.08) 0%, 
+      rgba(255, 255, 255, 0.03) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #f1f5f9;
+}
+
+/* Dark mode empty state */
+:root[data-theme="dark"] .empty-state-icon {
+  background: 
+    linear-gradient(135deg, 
+      rgba(255, 255, 255, 0.06) 0%, 
+      rgba(255, 255, 255, 0.02) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 8px 24px -8px rgba(167, 139, 250, 0.15),
+    0 0 25px -8px rgba(167, 139, 250, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+   Dark Mode Modal Overrides
+   Only overriding backgrounds for proper dark glass effect
+   --------------------------------------------------------------------------- */
+
+:root[data-theme="dark"] .modal-backdrop-custom {
+  /* Dark frosted overlay - dims page with violet tint */
+  background: rgba(10, 12, 25, 0.7);
+}
+
+:root[data-theme="dark"] .modal-custom {
+  /* Dark glass - purple-tinted dark glass */
+  background: rgba(20, 25, 45, 0.9);
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(167, 139, 250, 0.1),
+    0 0 40px -15px rgba(167, 139, 250, 0.15);
+}

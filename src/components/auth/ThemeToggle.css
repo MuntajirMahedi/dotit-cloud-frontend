@@ -1,0 +1,53 @@
+/* Theme Toggle - Glass-style Button */
+
+.theme-toggle-btn {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  z-index: 9999;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 14px;
+  color: var(--theme-text-primary);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 12px var(--theme-shadow-color), 
+              0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--theme-input-focus-bg);
+  border-color: var(--theme-glass-hover-border);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--theme-shadow-color),
+              0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(0);
+}
+
+.theme-icon {
+  transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover .theme-icon {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 640px) {
+  .theme-toggle-btn {
+    top: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+  }
+}
