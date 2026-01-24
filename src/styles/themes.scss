@@ -29,6 +29,10 @@
     --color-gradient-start: #667eea;
     --color-gradient-end: #764ba2;
 
+    // Brand Avatar & Icon (Light Mode Default)
+    --brand-avatar-bg: #0d4710;
+    --brand-avatar-text: #ffffff;
+
     // Semantic Colors
     --color-success: #22c55e;
     --color-success-light: rgba(34, 197, 94, 0.1);
@@ -74,30 +78,30 @@
 
     // Auth System - Premium Light Mode (Attractive & Holographic)
     // Background: "Very Attractive" - Vibrant Holographic Aurora
-    --auth-bg-start: #e0f2fe;        // Sky Blue (Top)
-    --auth-bg-mid: #e8dff5;          // Soft Lavender (Middle)
-    --auth-bg-end: #fce7f3;          // Soft Rose (Bottom)
+    --auth-bg-start: #e0f2fe; // Sky Blue (Top)
+    --auth-bg-mid: #e8dff5; // Soft Lavender (Middle)
+    --auth-bg-end: #fce7f3; // Soft Rose (Bottom)
     --auth-bg-vignette: rgba(71, 85, 105, 0.05); // Very subtle vignette
-    
+
     // True Glassmorphism - "Ultra Clear / See-Through"
     // 5% Opacity to show graph lines clearly behind the card
     --auth-glass-bg: rgba(255, 255, 255, 0.05);
     --auth-glass-border: rgba(255, 255, 255, 0.6); // Clear border frame
     --auth-glass-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.12); // Deep shadow lift
-    
+
     // Text: Maximum Contrast & Readability
-    --auth-text-primary: #0a0d14;    // Near Black
-    --auth-text-secondary: #0f172a;  // Darkest Slate
-    --auth-text-muted: #334155;      // Slate 700
-    
+    --auth-text-primary: #0a0d14; // Near Black
+    --auth-text-secondary: #0f172a; // Darkest Slate
+    --auth-text-muted: #334155; // Slate 700
+
     // Accent: Violet
-    --auth-accent: #7c3aed;          // Violet 600
-    --auth-accent-hover: #6d28d9;    // Violet 700
+    --auth-accent: #7c3aed; // Violet 600
+    --auth-accent-hover: #6d28d9; // Violet 700
     --auth-accent-light: rgba(124, 58, 237, 0.15);
-    
+
     // Inputs: Glassy
     --auth-input-bg: rgba(255, 255, 255, 0.4);
-    --auth-input-border: #94a3b8;    // Slate 400
+    --auth-input-border: #94a3b8; // Slate 400
     --auth-input-focus-border: #7c3aed;
 
     // =========================================================================
@@ -110,7 +114,7 @@
     --theme-text-muted: var(--color-text-muted);
     --theme-border: var(--color-border);
     --theme-primary: var(--color-primary);
-    
+
     // STRICT MASTER PROMPT VALUES
     --theme-glass-bg: rgba(255, 255, 255, 0.35);
     --theme-glass-border: rgba(255, 255, 255, 0.45);
@@ -151,6 +155,10 @@
     --color-primary-light: rgba(129, 140, 248, 0.15);
     --color-gradient-start: #818cf8;
     --color-gradient-end: #a78bfa;
+
+    // Brand Avatar & Icon (Dark Mode Switch)
+    --brand-avatar-bg: #ffffff;
+    --brand-avatar-text: #0f172a;
 
     // Semantic Colors (adjusted)
     --color-success: #4ade80;
@@ -196,26 +204,26 @@
     --color-chart-5: #60a5fa;
 
     // Auth System - Dark Mode (LOCKED - NO CHANGES, existing design preserved)
-    --auth-bg-start: #0a0b1e;        // Deep navy (existing)
-    --auth-bg-mid: #13152a;          // Darker navy (existing)
-    --auth-bg-end: #1a1d35;          // Medium navy (existing)
+    --auth-bg-start: #0a0b1e; // Deep navy (existing)
+    --auth-bg-mid: #13152a; // Darker navy (existing)
+    --auth-bg-end: #1a1d35; // Medium navy (existing)
     --auth-bg-vignette: rgba(0, 0, 0, 0.2); // Darker edges
-    
+
     // Glassmorphism - Dark Mode (existing design)
     --auth-glass-bg: rgba(255, 255, 255, 0.03);
     --auth-glass-border: rgba(255, 255, 255, 0.08);
     --auth-glass-shadow: rgba(0, 0, 0, 0.5);
-    
+
     // Text - Dark Mode (existing)
     --auth-text-primary: #f1f5f9;
     --auth-text-secondary: #cbd5e1;
     --auth-text-muted: #94a3b8;
-    
+
     // Accent - Dark Mode (existing)
     --auth-accent: #a78bfa;
     --auth-accent-hover: #c4b5fd;
     --auth-accent-light: rgba(167, 139, 250, 0.15);
-    
+
     // Inputs - Dark Mode (existing)
     --auth-input-bg: rgba(255, 255, 255, 0.04);
     --auth-input-border: rgba(255, 255, 255, 0.1);
@@ -231,7 +239,7 @@
     --theme-text-muted: var(--color-text-muted);
     --theme-border: var(--color-border);
     --theme-primary: var(--color-primary);
-    
+
     // STRICT MASTER PROMPT VALUES
     --theme-glass-bg: rgba(20, 20, 30, 0.55);
     --theme-glass-border: rgba(255, 255, 255, 0.12);
