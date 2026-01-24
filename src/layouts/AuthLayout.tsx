@@ -58,13 +58,14 @@ export function AuthLayout({
               <div className="hologram-glow"></div>
             </div>
             <h2 className="brand-name">
-              DCMS <span className="text-v2 neon-pulse">V2</span>
+              {/* DCMS v2 */}
+              {/* <span className="text-v2 neon-pulse">V2</span> */}
             </h2>
           </div>
 
           <div className="modern-auth-showcase">
             <div className="showcase-content">
-              <div className="futuristic-badge mb-4">Aura OS // 2027</div>
+              <div className="futuristic-badge mb-4">DOT IT Global Business Solutions FZCO</div>
               <h3>Architecture for <br />Infinite Scale.</h3>
               <p>Harness the power of neural-driven cloud management. Seamless, secure, and uniquely yours.</p>
 
@@ -83,7 +84,7 @@ export function AuthLayout({
 
           <div className="modern-auth-footer">
             <p className="system-status">
-              <span className="pulse-dot"></span> System Operational // Global Nodes Active
+              <span className="pulse-dot"></span> DOT IT Cloud Management System (DCMS v2)
             </p>
           </div>
         </div>
