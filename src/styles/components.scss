@@ -36,11 +36,11 @@
   border-radius: 16px;
   box-shadow: 0 10px 30px -10px var(--theme-shadow-color);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  
+
   &:hover {
     border-color: var(--theme-glass-hover-border);
     transform: translateY(-2px);
-    box-shadow: 
+    box-shadow:
       0 20px 40px -15px var(--theme-shadow-color),
       0 0 20px -5px var(--theme-glass-hover-border);
   }
@@ -56,12 +56,12 @@
   color: var(--theme-text-primary);
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  
+
   &:hover {
     background: var(--theme-input-focus-bg);
     border-color: var(--theme-glass-hover-border);
   }
-  
+
   &:active {
     transform: scale(0.98);
   }
@@ -74,19 +74,19 @@
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   border: 1px solid var(--theme-glass-border);
   border-radius: 12px;
-  box-shadow: 
+  box-shadow:
     0 20px 40px -10px var(--theme-shadow-color),
     0 0 0 1px var(--theme-glass-border);
-  
+
   .dropdown-item {
     color: var(--theme-text-secondary);
     transition: all 0.2s ease;
-    
+
     &:hover {
       background: var(--theme-input-bg);
       color: var(--theme-text-primary);
     }
-    
+
     &.active {
       background: var(--theme-input-focus-bg);
       color: var(--theme-text-primary);
@@ -929,7 +929,7 @@
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   border: 1px solid var(--theme-glass-border);
   border-radius: $border-radius-2xl;
-  box-shadow: 
+  box-shadow:
     0 25px 50px -12px var(--theme-shadow-color),
     0 0 0 1px var(--theme-glass-border);
   z-index: $z-modal;
@@ -985,8 +985,9 @@
   @include md-down {
     max-width: calc(100vw - #{$spacer-6});
     max-height: calc(100vh - #{$spacer-6});
-    
-    &.modal-lg, &.modal-xl {
+
+    &.modal-lg,
+    &.modal-xl {
       max-width: calc(100vw - #{$spacer-4});
     }
   }
@@ -995,9 +996,12 @@
     max-width: calc(100vw - #{$spacer-4});
     max-height: calc(100vh - #{$spacer-4});
     border-radius: $border-radius-lg;
-    
+
     // All modals become more compact on mobile
-    &.modal-sm, &.modal-md, &.modal-lg, &.modal-xl {
+    &.modal-sm,
+    &.modal-md,
+    &.modal-lg,
+    &.modal-xl {
       max-width: calc(100vw - #{$spacer-4});
     }
   }
@@ -1741,7 +1745,7 @@
     color: white;
     font-weight: 600;
     font-size: 18px;
-    border-radius: 12px;
+    // border-radius: 12px;
     flex-shrink: 0;
     box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);
   }
@@ -2033,15 +2037,15 @@
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  
+
   @include md-down {
     display: block;
     border-radius: $border-radius;
   }
-  
+
   table {
     min-width: 600px; // Minimum width before horizontal scroll
-    
+
     @include sm-down {
       font-size: $font-size-sm;
     }
@@ -2052,11 +2056,11 @@
 .mobile-table-card {
   @include sm-down {
     display: block;
-    
+
     thead {
       display: none; // Hide headers on mobile
     }
-    
+
     tr {
       display: block;
       margin-bottom: $spacer-4;
@@ -2065,17 +2069,17 @@
       padding: $spacer-3;
       background: var(--theme-glass-bg);
     }
-    
+
     td {
       display: block;
       text-align: right;
       padding: $spacer-2 0;
       border-bottom: 1px solid var(--theme-glass-border);
-      
+
       &:last-child {
         border-bottom: none;
       }
-      
+
       &::before {
         content: attr(data-label);
         float: left;
@@ -2090,7 +2094,7 @@
 .form-row-responsive {
   display: flex;
   gap: $spacer-4;
-  
+
   @include md-down {
     flex-direction: column;
     gap: $spacer-3;
@@ -2101,11 +2105,12 @@
 .btn-group-responsive {
   display: flex;
   gap: $spacer-2;
-  
+
   @include sm-down {
     flex-direction: column;
-    
-    button, .btn {
+
+    button,
+    .btn {
       width: 100%;
     }
   }

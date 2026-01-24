@@ -84,7 +84,7 @@
     &:hover {
         transform: translateY(-2px);
         border-color: var(--theme-glass-hover-border);
-        box-shadow: 
+        box-shadow:
             0 12px 32px -8px var(--theme-shadow-color),
             0 0 12px -4px var(--theme-glass-hover-border);
     }
@@ -146,7 +146,7 @@
 .note-time {
     font-size: 13px;
     color: var(--theme-text-muted);
-    
+
     &::before {
         content: '•';
         display: inline-block;
@@ -223,7 +223,7 @@
     font-size: 16px;
     font-weight: 600;
     color: var(--theme-text-primary);
-    
+
     svg {
         color: var(--color-primary);
     }
@@ -253,7 +253,7 @@
     &:hover {
         transform: translateY(-2px);
         border-color: var(--theme-glass-hover-border);
-        box-shadow: 
+        box-shadow:
             0 12px 24px -6px var(--theme-shadow-color),
             0 0 12px -4px var(--theme-glass-hover-border);
     }
@@ -315,7 +315,7 @@
         justify-content: center;
         border: 2px solid var(--theme-glass-bg); // Match background for cutout effect
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        
+
         svg {
             width: 12px;
             height: 12px;
@@ -446,7 +446,7 @@
             border-color: var(--color-primary);
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
         }
-        
+
         &::placeholder {
             color: var(--theme-text-muted);
         }
@@ -463,20 +463,23 @@
 
     // Use custom scrollbar
     scrollbar-width: thin;
+
     &::-webkit-scrollbar {
         width: 6px;
     }
+
     &::-webkit-scrollbar-thumb {
         background-color: var(--theme-border);
         border-radius: 10px;
     }
 
-    .loading-state, .empty-state {
+    .loading-state,
+    .empty-state {
         text-align: center;
         padding: 32px;
         color: var(--theme-text-muted);
         font-size: 14px;
-        
+
         .empty-icon {
             margin-bottom: 8px;
             opacity: 0.5;
@@ -508,13 +511,14 @@
         height: 36px;
         flex-shrink: 0;
 
-        .avatar-img, .avatar-initials {
+        .avatar-img,
+        .avatar-initials {
             width: 100%;
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
         }
-        
+
         .avatar-initials {
             display: flex;
             align-items: center;
@@ -531,13 +535,13 @@
         min-width: 0;
         display: flex;
         flex-direction: column;
-        
+
         .user-name {
             font-size: 14px;
             font-weight: 600;
             color: var(--theme-text-primary);
         }
-        
+
         .user-email {
             font-size: 12px;
             color: var(--theme-text-muted);
@@ -767,10 +771,10 @@
 .filters-panel {
     padding: 24px;
     margin-bottom: 24px;
-    
+
     // STRICT GLASSMORPHISM
     @include glass-card;
-    
+
     animation: slideDown 0.2s ease;
 
     @media (max-width: 768px) {
@@ -908,7 +912,7 @@
     border: 1px solid var(--theme-glass-border);
     border-radius: 16px;
     padding: 24px;
-    box-shadow: 
+    box-shadow:
         0 8px 24px -4px var(--theme-shadow-color),
         0 0 0 1px var(--theme-glass-border);
     transition: all 350ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -934,7 +938,7 @@
         &:hover {
             transform: translateY(-6px) scale(1.01);
             border-color: var(--theme-glass-hover-border);
-            box-shadow: 
+            box-shadow:
                 0 20px 40px -8px var(--theme-shadow-color),
                 0 0 20px -5px var(--theme-glass-hover-border);
 
@@ -1153,12 +1157,13 @@
 
 // Style the DataTable rows within projects list view
 .projects-content {
+
     // Table rows get subtle glass separation
     .data-table {
         tbody tr {
             transition: all 0.2s ease;
             border-bottom: 1px solid var(--theme-glass-border);
-            
+
             &:last-child {
                 border-bottom: none;
             }
@@ -1188,7 +1193,8 @@
 .tabs-container {
     margin-bottom: 24px;
     overflow-x: auto;
-    padding-bottom: 4px; /* Space for shadow */
+    padding-bottom: 4px;
+    /* Space for shadow */
 
     // Hide scrollbar
     &::-webkit-scrollbar {
@@ -1213,7 +1219,8 @@
     color: var(--theme-text-secondary);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 999px; /* Pill shape */
+    border-radius: 999px;
+    /* Pill shape */
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     outline: none;
@@ -1232,9 +1239,11 @@
     }
 
     &.active {
-        background: rgba(99, 102, 241, 0.1); /* Primary color low opacity */
+        background: rgba(99, 102, 241, 0.1);
+        /* Primary color low opacity */
         border-color: rgba(99, 102, 241, 0.2);
-        color: #6366f1; /* Primary color */
+        color: #6366f1;
+        /* Primary color */
         font-weight: 600;
         box-shadow: 0 4px 12px -2px rgba(99, 102, 241, 0.2);
         backdrop-filter: blur(12px);
@@ -1251,10 +1260,10 @@
     position: relative;
     padding-left: 32px;
     padding-bottom: 24px;
-    
+
     &:last-child {
         padding-bottom: 0;
-        
+
         .timeline-marker::after {
             display: none;
         }
@@ -1271,7 +1280,7 @@
     background: var(--color-primary);
     box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
     z-index: 1;
-    
+
     &::after {
         content: '';
         position: absolute;
@@ -1292,7 +1301,7 @@
     border-radius: 12px;
     padding: 16px;
     transition: all 0.2s ease;
-    
+
     &:hover {
         border-color: var(--theme-glass-hover-border);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
@@ -1380,11 +1389,26 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 8px;
-    
-    &.blue { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
-    &.green { background: rgba(16, 185, 129, 0.1); color: #10b981; }
-    &.amber { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
-    &.red { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+    &.blue {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+    }
+
+    &.green {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+    }
+
+    &.amber {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+    }
+
+    &.red {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+    }
 }
 
 
@@ -1435,7 +1459,7 @@
     flex-direction: column;
     align-items: center;
     padding: 12px;
-    background: var(--theme-input-bg);
+    // background: var(--theme-input-bg);
     border-radius: 12px;
     border: 1px solid var(--theme-glass-border);
 
@@ -1478,7 +1502,7 @@
 
 .description-card {
     grid-column: 1 / -1;
-    
+
     .project-description {
         font-size: 15px;
         line-height: 1.6;
