@@ -56,6 +56,8 @@ export interface User {
   avatar?: string;
   role?: Role;
   isActive: boolean;
+  isSuperAdmin?: boolean;
+  systemRole?: 'SUPER_ADMIN' | 'USER';
   workspaces: WorkspaceMembership[];
   createdAt: string;
   updatedAt: string;

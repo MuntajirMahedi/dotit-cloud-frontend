@@ -15,7 +15,10 @@ import React, {
   useReducer,
   useCallback,
   useMemo,
+  useEffect,
 } from 'react';
+import { useAuth } from './AuthContext';
+import { useWorkspace } from './WorkspaceContext';
 import { roleApi } from '@/api/role.api';
 import type { Role, Permission, WorkspaceMembership } from '@/types/api.types';
 
@@ -104,6 +107,9 @@ interface PermissionProviderProps {
 
 export function PermissionProvider({ children }: PermissionProviderProps) {
   const [state, dispatch] = useReducer(permissionReducer, initialState);
+  const { user } = useAuth();
+  
+  const { activeWorkspace } = useWorkspace(); 
 
   /**
    * Extract permission keys from role permissions
@@ -168,6 +174,33 @@ export function PermissionProvider({ children }: PermissionProviderProps) {
   );
 
   /**
+   * 🔄 AUTO-SYNC PERMISSIONS
+   * Whenever activeWorkspace or User changes, update permissions immediately.
+   */
+  useEffect(() => {
+    if (!user || !activeWorkspace) {
+      if (state.permissions) {
+        dispatch({ type: 'CLEAR_PERMISSIONS' });
+      }
+      return;
+    }
+
+    // Find membership for the current active workspace
+    const membership = user.workspaces?.find(m => {
+      const wsId = typeof m.workspace === 'string' ? m.workspace : m.workspace._id;
+      return wsId === activeWorkspace._id;
+    });
+
+    if (membership) {
+      loadPermissions(membership);
+    } else {
+      // User is Super Admin (who might not have membership) -> handled by hasPermission check
+      // OR user is truly not a member -> clear permissions
+      dispatch({ type: 'CLEAR_PERMISSIONS' });
+    }
+  }, [user, activeWorkspace, loadPermissions]);
+
+  /**
    * Check if user has a specific permission or any of multiple permissions
    * Owner role bypasses all permission checks
    *
@@ -178,6 +211,11 @@ export function PermissionProvider({ children }: PermissionProviderProps) {
    */
   const hasPermission = useCallback(
     (permission: string | string[]): boolean => {
+      // Super Admin bypasses all permission checks
+      if (user?.isSuperAdmin) {
+        return true;
+      }
+
       // Owner bypasses all permission checks
       // @validates Requirements 3.4
       if (state.isOwner) {
@@ -199,7 +237,7 @@ export function PermissionProvider({ children }: PermissionProviderProps) {
       // @validates Requirements 3.5
       return state.permissions.includes(permission);
     },
-    [state.isOwner, state.permissions]
+    [state.isOwner, state.permissions, user]
   );
 
   /**
