@@ -596,17 +596,17 @@
     animation: glowPulse 4s infinite alternate ease-in-out;
   }
 
-  .hologram-glow {
-    position: absolute;
-    inset: -18px; // ⬅️ glow thoda wide
-    background: radial-gradient(circle,
-        rgba(94, 235, 255, 0.35) 0%,
-        rgba(94, 235, 255, 0.15) 30%,
-        transparent 65%);
-    filter: blur(14px); // ⬅️ softer premium glow
-    z-index: 1;
-    animation: glowPulse 4s infinite alternate ease-in-out;
-  }
+  // .hologram-glow {
+  //   position: absolute;
+  //   inset: -18px; // ⬅️ glow thoda wide
+  //   background: radial-gradient(circle,
+  //       rgba(94, 235, 255, 0.35) 0%,
+  //       rgba(94, 235, 255, 0.15) 30%,
+  //       transparent 65%);
+  //   filter: blur(14px); // ⬅️ softer premium glow
+  //   z-index: 1;
+  //   animation: glowPulse 4s infinite alternate ease-in-out;
+  // }
 }
 
 

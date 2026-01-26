@@ -17,9 +17,12 @@ import { Bell, CheckCheck, ExternalLink } from 'lucide-react';
 import { notificationApi } from '@/api/notification.api';
 import type { Notification } from '@/types/api.types';
 import { formatDistanceToNow } from 'date-fns';
+import { usePermission } from '@/hooks/usePermission';
 
 export function NotificationBell() {
   const navigate = useNavigate();
+  const canViewNotifications = usePermission('notification.view');
+  
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -32,6 +35,7 @@ export function NotificationBell() {
    * Fetch unread count
    */
   const fetchUnreadCount = useCallback(async () => {
+    if (!canViewNotifications) return;
     try {
       const response = await notificationApi.getUnreadCount();
       if (response.data.success && response.data.data) {
@@ -40,7 +44,7 @@ export function NotificationBell() {
     } catch (error) {
       console.error('Failed to fetch unread count:', error);
     }
-  }, []);
+  }, [canViewNotifications]);
 
   /**
    * Fetch latest notifications
@@ -229,6 +233,10 @@ export function NotificationBell() {
       return '';
     }
   };
+
+  if (!canViewNotifications) {
+    return null;
+  }
 
   return (
     <div className="notification-bell" ref={dropdownRef} onKeyDown={handleKeyDown}>

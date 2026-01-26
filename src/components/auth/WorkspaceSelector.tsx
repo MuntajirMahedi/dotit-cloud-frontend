@@ -16,6 +16,7 @@ import { Settings } from 'lucide-react';
 import { AuthLayout } from '@/layouts';
 import { useWorkspace } from '@/contexts/WorkspaceContext';
 import { useAuth } from '@/contexts/AuthContext';
+import { usePermission } from '@/contexts/PermissionContext';
 import type { Workspace, WorkspaceMembership } from '@/types/api.types';
 
 interface WorkspaceSelectorProps {
@@ -32,6 +33,7 @@ export function WorkspaceSelector({ onCreateNew }: WorkspaceSelectorProps) {
     loadWorkspaces,
     isLoading,
   } = useWorkspace();
+  const { hasPermission } = usePermission();
 
   // Load workspaces from user data
   useEffect(() => {
@@ -203,29 +205,31 @@ export function WorkspaceSelector({ onCreateNew }: WorkspaceSelectorProps) {
                 Manage Workspaces
               </button>
             </div>
-            <div className="workspace-create">
-              <button
-                type="button"
-                className="btn btn-outline-primary w-100"
-                onClick={onCreateNew}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="me-2"
+            {(hasPermission('workspace.create') || workspaces.length === 0) && (
+              <div className="workspace-create">
+                <button
+                  type="button"
+                  className="btn btn-outline-primary w-100"
+                  onClick={onCreateNew}
                 >
-                  <line x1="12" y1="5" x2="12" y2="19" />
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                </svg>
-                Create New Workspace
-              </button>
-            </div>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="me-2"
+                  >
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                  </svg>
+                  Create New Workspace
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>

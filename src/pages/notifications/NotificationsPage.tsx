@@ -32,6 +32,8 @@ import { NotificationPreferencesModal } from '@/components/notification/Notifica
 import { notificationApi } from '@/api/notification.api';
 import type { Notification } from '@/types/api.types';
 import { format, isToday, isYesterday, isThisWeek, parseISO } from 'date-fns';
+import { usePermission } from '@/hooks/usePermission';
+import { Navigate } from 'react-router-dom';
 
 // ============ Types ============
 
@@ -84,6 +86,7 @@ const groupNotificationsByDate = (notifications: Notification[]): GroupedNotific
 
 export const NotificationsPage: React.FC = () => {
   const toast = useToast();
+  const canViewNotifications = usePermission('notification.view');
 
   // Data state
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -114,6 +117,8 @@ export const NotificationsPage: React.FC = () => {
    * Fetch notifications from API
    */
   const fetchNotifications = useCallback(async (showRefreshIndicator = false) => {
+    if (!canViewNotifications) return;
+    
     try {
       if (showRefreshIndicator) {
         setIsRefreshing(true);
@@ -142,7 +147,11 @@ export const NotificationsPage: React.FC = () => {
       setIsLoading(false);
       setIsRefreshing(false);
     }
-  }, [pagination.page, pagination.limit]);
+  }, [pagination.page, pagination.limit, canViewNotifications]);
+
+  if (!canViewNotifications) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   /**
    * Fetch data on mount and page changes
