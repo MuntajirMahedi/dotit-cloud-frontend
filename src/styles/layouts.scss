@@ -12,88 +12,88 @@
 
 :root {
   /* ===============================
-     Dark Mode – Black & Dark-White Only
+     Dark Mode – Matte Black (Dull)
      =============================== */
 
   /* Base Background */
-  --theme-bg-deep: #0A0A0A;
+  --theme-bg-deep: #050505;
   /* App background */
-  --theme-bg-aurora-start: #0A0A0A;
-  /* No gradient */
+  --theme-bg-aurora-start: #050505;
+  /* Very subtle gradient */
   --theme-bg-aurora-end: #0A0A0A;
 
   /* Cards / Panels */
-  --theme-glass-bg: #141414;
-  --theme-glass-border: #262626;
-  --theme-glass-hover-bg: #1C1C1C;
-  --theme-glass-hover-border: #333333;
+  --theme-glass-bg: #0F0F0F;
+  --theme-glass-border: #1F1F1F;
+  --theme-glass-hover-bg: #141414;
+  --theme-glass-hover-border: #2A2A2A;
 
   /* Modals / Popups */
-  --theme-glass-medium-bg: #141414;
+  --theme-glass-medium-bg: #0F0F0F;
   --theme-glass-medium-blur: none;
   /* no blur */
-  --theme-glass-medium-border: 1px solid #262626;
-  --theme-glass-medium-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --theme-glass-medium-border: 1px solid #1F1F1F;
+  --theme-glass-medium-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
 
   /* Typography */
-  --theme-text-primary: #F5F5F5;
-  /* Main text */
-  --theme-text-secondary: #D4D4D4;
+  --theme-text-primary: #E5E5E5;
+  /* Dull White */
+  --theme-text-secondary: #A3A3A3;
   /* Labels */
-  --theme-text-muted: #9CA3AF;
+  --theme-text-muted: #525252;
   /* Hints / disabled */
 
   /* Inputs / Controls */
-  --theme-input-bg: #0A0A0A;
+  --theme-input-bg: #0F0F0F;
   --theme-input-border: #262626;
   --theme-input-focus-bg: #141414;
 
   /* Shadows */
-  --theme-shadow-color: rgba(0, 0, 0, 0.5);
+  --theme-shadow-color: rgba(0, 0, 0, 0.7);
 
-  /* Compatibility (kept neutral – DO NOT USE as colors) */
-  --theme-aurora-violet: #1A1A1A;
-  --theme-aurora-cyan: #2A2A2A;
-  --theme-aurora-coral: #333333;
-  --theme-aurora-indigo: #1F1F1F;
+  /* Compatibility (kept neutral – matte darks) */
+  --theme-aurora-violet: #0F0F0F;
+  --theme-aurora-cyan: #141414;
+  --theme-aurora-coral: #141414;
+  --theme-aurora-indigo: #0F0F0F;
 }
 
 
 [data-theme="light"] {
-  // Light Theme - Soft Mint
-  --theme-bg-deep: #E6F7F2;
-  --theme-bg-aurora-start: #E6F7F2;
-  --theme-bg-aurora-end: #E6F7F2;
+  // Light Theme - Clean White (Proper Visibility)
+  --theme-bg-deep: #FFFFFF;
+  --theme-bg-aurora-start: #FFFFFF;
+  --theme-bg-aurora-end: #F8FAFC;
 
   // Glass - Solid white surfaces
   --theme-glass-bg: #FFFFFF;
   --theme-glass-border: #E2E8F0;
-  --theme-glass-hover-bg: #FFFFFF;
-  --theme-glass-hover-border: #0F766E;
+  --theme-glass-hover-bg: #F8FAFC;
+  --theme-glass-hover-border: #94A3B8;
 
   // Medium Glass (Popups) - Light
   --theme-glass-medium-bg: #FFFFFF;
   --theme-glass-medium-blur: blur(12px);
   --theme-glass-medium-border: 1px solid #E2E8F0;
-  --theme-glass-medium-shadow: 0 10px 40px rgba(15, 118, 110, 0.12);
+  --theme-glass-medium-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
 
   // Text: High Contrast for Readability
   --theme-text-primary: #0F172A;
   --theme-text-secondary: #475569;
-  --theme-text-muted: #64748B;
+  --theme-text-muted: #94A3B8;
 
   // Controls - Clean white
   --theme-input-bg: #FFFFFF;
   --theme-input-border: #CBD5E1;
   --theme-input-focus-bg: #FFFFFF;
   // Subtle shadow
-  --theme-shadow-color: rgba(15, 118, 110, 0.1);
+  --theme-shadow-color: rgba(0, 0, 0, 0.05);
 
-  // Aurora - Soft teal tints (minimal for clean look)
-  --theme-aurora-violet: rgba(15, 118, 110, 0.08);
-  --theme-aurora-cyan: rgba(20, 184, 166, 0.06);
-  --theme-aurora-coral: rgba(45, 212, 191, 0.05);
-  --theme-aurora-indigo: rgba(15, 118, 110, 0.08);
+  // Aurora - Neutral / White tones
+  --theme-aurora-violet: rgba(0, 0, 0, 0.02);
+  --theme-aurora-cyan: rgba(0, 0, 0, 0.02);
+  --theme-aurora-coral: rgba(0, 0, 0, 0.02);
+  --theme-aurora-indigo: rgba(0, 0, 0, 0.02);
 }
 
 
@@ -326,8 +326,8 @@
     display: flex;
     gap: 4px;
     padding: 4px;
-    background: rgba(255, 255, 255, 0.05);
-    border: none;
+    background: var(--theme-glass-hover-bg);
+    border: 1px solid var(--theme-glass-border);
     border-radius: 10px;
 
     .nav-item {
@@ -343,7 +343,7 @@
       padding: 10px 16px;
       font-size: 14px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.5);
+      color: var(--theme-text-muted);
       background: transparent;
       border: none;
       border-radius: 8px;
@@ -351,13 +351,13 @@
       transition: all 0.15s ease;
 
       &:hover:not(.active) {
-        color: rgba(255, 255, 255, 0.8);
-        background: rgba(255, 255, 255, 0.03);
+        color: var(--theme-text-secondary);
+        background: var(--theme-glass-hover-bg);
       }
 
       &.active {
-        color: white;
-        background: rgba(99, 102, 241, 0.2);
+        color: var(--theme-text-primary);
+        background: rgba(99, 102, 241, 0.2); // Keep brand accent
       }
     }
   }
@@ -388,9 +388,10 @@
   font-size: clamp(18px, 5vw, 22px);
 
   font-weight: 600;
-  color: white;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  color: var(--theme-text-primary);
+  background: var(--theme-input-bg);
+  border: 1px solid var(--theme-input-border);
   border-radius: 10px;
   transition: all 0.15s ease;
   flex-shrink: 0; // Prevent shrinking below clamp min
@@ -416,7 +417,7 @@
   text-align: center;
   margin-bottom: 20px;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--theme-text-muted);
 }
 
 // Auth Loading
