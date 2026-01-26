@@ -12,6 +12,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AuthLayout } from '@/layouts';
 import { workspaceApi } from '@/api/workspace.api';
 import { useAuth } from '@/contexts/AuthContext';
+import './auth-pages.css';
 
 type InviteStatus = 'loading' | 'success' | 'error';
 

@@ -1015,42 +1015,52 @@
     }
 
     // Primary Button
+    // ===== Primary Button (Dark Green – Auth) =====
     .btn-primary {
       width: 100%;
       padding: 14px 24px;
       font-size: 15px;
       font-weight: 600;
-      color: var(--color-text-inverse);
-      background: linear-gradient(135deg, var(--color-gradient-start) 0%, var(--color-gradient-end) 100%);
+      color: #ffffff;
+
+      /* ✅ SOLID DARK GREEN (NO GRADIENT) */
+      background-color: #000000e1;
+
       border: none;
       border-radius: 10px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow-primary);
 
-      &:hover:not(:disabled) {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px var(--color-primary-light);
-      }
+      /* clean & professional */
+      transition: background-color 0.18s ease;
 
-      &:active:not(:disabled) {
-        transform: translateY(0);
-        box-shadow: var(--shadow-sm);
-      }
-
-      &:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-        transform: none;
-        box-shadow: none;
-      }
-
-      .spinner-border {
-        width: 18px;
-        height: 18px;
-        border-width: 2px;
-      }
+      /* ❌ removed: gradient, shadow, transform */
     }
+
+    /* Hover */
+    .btn-primary:hover:not(:disabled) {
+      background-color: #2f3833;
+    }
+
+    /* Active */
+    .btn-primary:active:not(:disabled) {
+      background-color: #134E4A;
+    }
+
+    /* Disabled */
+    .btn-primary:disabled {
+      background-color: #29352d;
+      color: #ECFDF5;
+      cursor: not-allowed;
+    }
+
+    /* Spinner */
+    .btn-primary .spinner-border {
+      width: 18px;
+      height: 18px;
+      border-width: 2px;
+      color: #ffffff;
+    }
+
 
     // Secondary Buttons
     .btn-outline-secondary {

@@ -9,6 +9,7 @@
 
 import { useState } from 'react';
 import { WorkspaceSelector, WorkspaceCreator } from '@/components/auth';
+import './auth-pages.css';
 
 export function WorkspaceSelectPage() {
   const [showCreator, setShowCreator] = useState(false);
