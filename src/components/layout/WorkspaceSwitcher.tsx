@@ -27,7 +27,7 @@ export function WorkspaceSwitcher() {
     switchWorkspace,
     isLoading,
   } = useWorkspace();
-  const { loadPermissions, clearPermissions } = usePermission();
+  const { loadPermissions, clearPermissions, hasPermission } = usePermission();
   const [isOpen, setIsOpen] = useState(false);
   const [isSwitching, setIsSwitching] = useState(false);
   const [showCreator, setShowCreator] = useState(false);
@@ -194,17 +194,19 @@ export function WorkspaceSwitcher() {
               <Settings size={16} />
               <span>Manage Workspace</span>
             </button>
-            <button
-              className="create-workspace-btn"
-              onClick={() => {
-                setIsOpen(false);
-                setShowCreator(true);
-              }}
-              role="menuitem"
-            >
-              <Plus size={16} />
-              <span>Create Workspace</span>
-            </button>
+            {hasPermission('workspace.create') && (
+              <button
+                className="create-workspace-btn"
+                onClick={() => {
+                  setIsOpen(false);
+                  setShowCreator(true);
+                }}
+                role="menuitem"
+              >
+                <Plus size={16} />
+                <span>Create Workspace</span>
+              </button>
+            )}
           </div>
         </div>
       )}
