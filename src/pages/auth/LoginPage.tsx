@@ -2,31 +2,30 @@
  * LoginPage - OTP-based authentication page
  *
  * Implements passwordless login flow:
- * 1. User selects login method (Email or Phone)
- * 2. User enters email/phone
- * 3. System sends OTP
- * 4. User enters 6-digit OTP
- * 5. System verifies and authenticates
- *
- * @validates Requirements 1.1-1.3
+ * 1. User enters email
+ * 2. Backend generates OTP
+ * 3. Frontend sends OTP via EmailJS
+ * 4. User verifies OTP
  */
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthLayout } from '@/layouts';
 import { useAuth } from '@/contexts/AuthContext';
+// import { sendOtpEmail } from '@/utils/email';
 import './auth-pages.css';
+// import authApi from '@/api/auth.api';
 
 type LoginStep = 'input' | 'otp';
 
 const OTP_LENGTH = 6;
-const OTP_COUNTDOWN_SECONDS = 60; // 60 seconds
+const OTP_COUNTDOWN_SECONDS = 60;
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const { sendOtp, login, isAuthenticated, isLoading, error, clearError } = useAuth();
+  const { sendOtp, login, isAuthenticated, isLoading, error, clearError } =
+    useAuth();
 
-  // Form state
   const [step, setStep] = useState<LoginStep>('input');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -35,94 +34,82 @@ export function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
 
-  // Refs for OTP inputs
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
-
-  // Current input is always email
   const currentInput = email;
 
-  // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/workspace-select', { replace: true });
     }
   }, [isAuthenticated, navigate]);
 
-  // Countdown timer effect
   useEffect(() => {
     if (countdown <= 0) return;
-
     const timer = setInterval(() => {
       setCountdown((prev) => prev - 1);
     }, 1000);
-
     return () => clearInterval(timer);
   }, [countdown]);
 
-  // Format countdown display
-  const formatCountdown = (seconds: number): string => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  // Validate email
   const validateEmail = (value: string): boolean => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(value);
   };
 
-  // Handle send OTP
-  const handleSendOtp = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLocalError(null);
-    clearError();
+  // ===============================
+  // SEND OTP (Backend + EmailJS)
+  // ===============================
+const handleSendOtp = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setLocalError(null);
+  clearError();
 
-    // Validate email (required)
-    if (!email.trim()) {
-      setLocalError('Please enter your email address');
-      return;
-    }
-    if (!validateEmail(email)) {
-      setLocalError('Please enter a valid email address');
-      return;
-    }
+  if (!email.trim()) {
+    setLocalError("Please enter your email");
+    return;
+  }
 
-    setIsSubmitting(true);
-    try {
-      // Send OTP to email
-      await sendOtp(email);
-      setStep('otp');
-      setCountdown(OTP_COUNTDOWN_SECONDS);
-      // Focus first OTP input after transition
-      setTimeout(() => {
-        otpInputRefs.current[0]?.focus();
-      }, 100);
-    } catch (err) {
-      // Use the error message from the backend if available
-      const errorMessage = err instanceof Error ? err.message : 'Failed to send OTP. Please try again.';
-      setLocalError(errorMessage);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  if (!validateEmail(email)) {
+    setLocalError("Please enter a valid email address");
+    return;
+  }
 
-  // Handle OTP input change
+  setIsSubmitting(true);
+
+  try {
+    await sendOtp(email); // 🔥 ONLY backend
+
+    setStep("otp");
+    setCountdown(OTP_COUNTDOWN_SECONDS);
+
+    setTimeout(() => {
+      otpInputRefs.current[0]?.focus();
+    }, 100);
+  } catch (err: any) {
+    setLocalError(err?.message || "Failed to send OTP");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
+
+
+
+// ===============================
+// OTP CHANGE (Frontend)
+// ===============================
   const handleOtpChange = useCallback(
     (index: number, value: string) => {
-      // Only allow digits
       if (value && !/^\d$/.test(value)) return;
 
       const newOtp = [...otp];
       newOtp[index] = value;
       setOtp(newOtp);
 
-      // Auto-focus next input
       if (value && index < OTP_LENGTH - 1) {
         otpInputRefs.current[index + 1]?.focus();
       }
 
-      // Auto-submit when all digits entered
       if (value && index === OTP_LENGTH - 1) {
         const fullOtp = newOtp.join('');
         if (fullOtp.length === OTP_LENGTH) {
@@ -133,7 +120,6 @@ export function LoginPage() {
     [otp]
   );
 
-  // Handle OTP keydown for backspace navigation
   const handleOtpKeyDown = (
     index: number,
     e: React.KeyboardEvent<HTMLInputElement>
@@ -143,19 +129,19 @@ export function LoginPage() {
     }
   };
 
-  // Handle OTP paste
   const handleOtpPaste = (e: React.ClipboardEvent) => {
     e.preventDefault();
     const pastedData = e.clipboardData.getData('text').replace(/\D/g, '');
     if (pastedData.length === OTP_LENGTH) {
       const newOtp = pastedData.split('');
       setOtp(newOtp);
-      otpInputRefs.current[OTP_LENGTH - 1]?.focus();
       handleVerifyOtp(pastedData);
     }
   };
 
-  // Handle verify OTP
+  // ===============================
+  // VERIFY OTP (Backend)
+  // ===============================
   const handleVerifyOtp = async (otpValue?: string) => {
     const otpToVerify = otpValue || otp.join('');
 
@@ -170,7 +156,6 @@ export function LoginPage() {
 
     try {
       await login(currentInput, otpToVerify);
-      // Navigation handled by useEffect when isAuthenticated changes
     } catch {
       setLocalError('Invalid OTP. Please try again.');
       setOtp(new Array(OTP_LENGTH).fill(''));
@@ -180,27 +165,31 @@ export function LoginPage() {
     }
   };
 
-  // Handle resend OTP
+  // ===============================
+  // RESEND OTP (FIXED)
+  // ===============================
   const handleResendOtp = async () => {
-    if (countdown > 0) return;
+  if (countdown > 0) return;
 
-    setLocalError(null);
-    clearError();
-    setIsSubmitting(true);
+  setLocalError(null);
+  clearError();
+  setIsSubmitting(true);
 
-    try {
-      await sendOtp(currentInput);
-      setCountdown(OTP_COUNTDOWN_SECONDS);
-      setOtp(new Array(OTP_LENGTH).fill(''));
-      otpInputRefs.current[0]?.focus();
-    } catch {
-      setLocalError('Failed to resend OTP. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  try {
+    // 🔐 Backend again handles OTP + email
+    await sendOtp(currentInput);
 
-  // Handle back to input step
+    setCountdown(OTP_COUNTDOWN_SECONDS);
+    setOtp(new Array(OTP_LENGTH).fill(""));
+    otpInputRefs.current[0]?.focus();
+  } catch {
+    setLocalError("Failed to resend OTP. Please try again.");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
+
   const handleBackToInput = () => {
     setStep('input');
     setOtp(new Array(OTP_LENGTH).fill(''));
@@ -233,38 +222,26 @@ export function LoginPage() {
     >
       {step === 'input' ? (
         <form onSubmit={handleSendOtp} className="auth-form">
-          {/* Name Input (Optional) */}
           <div className="form-group">
-            <label htmlFor="name" className="form-label">
-              Name
-            </label>
+            <label className="form-label">Name</label>
             <input
-              id="name"
-              type="text"
               className="form-control"
               placeholder="Enter your name (optional)"
               value={name}
               onChange={(e) => setName(e.target.value)}
               disabled={isSubmitting}
-              autoComplete="name"
             />
           </div>
 
-          {/* Email Input (Required) */}
           <div className="form-group">
-            <label htmlFor="email" className="form-label">
-              Email Address
-            </label>
+            <label className="form-label">Email Address</label>
             <input
-              id="email"
               type="email"
               className={`form-control ${displayError ? 'is-invalid' : ''}`}
               placeholder="Enter your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               disabled={isSubmitting}
-              autoFocus
-              autoComplete="email"
               required
             />
             {displayError && (
@@ -275,16 +252,9 @@ export function LoginPage() {
           <button
             type="submit"
             className="btn btn-primary w-100 mt-3"
-            disabled={isSubmitting || !email.trim()}
+            disabled={isSubmitting}
           >
-            {isSubmitting ? (
-              <>
-                <span className="spinner-border spinner-border-sm me-2" />
-                Sending OTP...
-              </>
-            ) : (
-              'Continue'
-            )}
+            {isSubmitting ? 'Sending OTP...' : 'Continue'}
           </button>
         </form>
       ) : (
@@ -306,7 +276,6 @@ export function LoginPage() {
                   onChange={(e) => handleOtpChange(index, e.target.value)}
                   onKeyDown={(e) => handleOtpKeyDown(index, e)}
                   disabled={isSubmitting}
-                  autoFocus={index === 0}
                 />
               ))}
             </div>
@@ -320,7 +289,7 @@ export function LoginPage() {
           <div className="otp-countdown text-center mb-3">
             {countdown > 0 ? (
               <span className="text-muted">
-                Code expires in {formatCountdown(countdown)}
+                Code expires in {countdown}s
               </span>
             ) : (
               <button
@@ -340,14 +309,7 @@ export function LoginPage() {
             onClick={() => handleVerifyOtp()}
             disabled={isSubmitting || otp.join('').length !== OTP_LENGTH}
           >
-            {isSubmitting ? (
-              <>
-                <span className="spinner-border spinner-border-sm me-2" />
-                Verifying...
-              </>
-            ) : (
-              'VERIFY OTP'
-            )}
+            {isSubmitting ? 'Verifying...' : 'VERIFY OTP'}
           </button>
 
           <button

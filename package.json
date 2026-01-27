@@ -17,6 +17,7 @@
     "analyze": "npx vite-bundle-visualizer"
   },
   "dependencies": {
+    "@emailjs/browser": "^4.4.1",
     "@hookform/resolvers": "^5.2.2",
     "axios": "^1.13.2",
     "bootstrap": "^5.3.8",
