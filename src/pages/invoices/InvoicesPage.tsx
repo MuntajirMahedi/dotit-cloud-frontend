@@ -179,6 +179,11 @@ export const InvoicesPage: React.FC = () => {
       search: search || '',
     }));
     setSearchInput(search || '');
+
+    // Check for create route
+    if (window.location.pathname.endsWith('/new')) {
+      setShowCreateModal(true);
+    }
   }, [searchParams]);
 
   /**

@@ -90,18 +90,27 @@ export const DashboardPage: React.FC = () => {
     try {
       setLoading((prev) => ({ ...prev, charts: true }));
 
-      const [taskStatusRes, taskAnalyticsRes, teamAnalyticsRes] = await Promise.all([
+      // Use allSettled to allow partial success (e.g. if user has permission for one but not others)
+      const results = await Promise.allSettled([
         reportApi.getTaskStatus(),
         analyticsApi.getTaskAnalytics(),
         analyticsApi.getTeamAnalytics(),
       ]);
 
+      const [taskStatusRes, taskAnalyticsRes, teamAnalyticsRes] = results;
+
       setData((prev) => ({
         ...prev,
-        taskStatus: taskStatusRes.data.data,
-        taskAnalytics: taskAnalyticsRes.data.data,
-        teamAnalytics: teamAnalyticsRes.data.data,
+        taskStatus: taskStatusRes.status === 'fulfilled' ? taskStatusRes.value.data.data : null,
+        taskAnalytics: taskAnalyticsRes.status === 'fulfilled' ? taskAnalyticsRes.value.data.data : null,
+        teamAnalytics: teamAnalyticsRes.status === 'fulfilled' ? teamAnalyticsRes.value.data.data : null,
       }));
+
+      // Log errors for debugging if needed
+      if (taskStatusRes.status === 'rejected') console.error('Task Status API failed:', taskStatusRes.reason);
+      if (taskAnalyticsRes.status === 'rejected') console.error('Task Analytics API failed:', taskAnalyticsRes.reason);
+      if (teamAnalyticsRes.status === 'rejected') console.error('Team Analytics API failed:', teamAnalyticsRes.reason);
+
     } catch (error) {
       console.error('Error fetching chart data:', error);
     } finally {
@@ -254,26 +263,32 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Charts Section */}
-      <Can permission="report.view">
+      <Can permission="report.dashboard">
         <div className="dashboard-charts">
           <div className="dashboard-charts-row">
-            <WeeklyTaskChart
-              data={getWeeklyTaskData()}
-              isLoading={loading.charts}
-              className="dashboard-chart-wide"
-            />
-            <TaskStatusChart
-              data={getTaskStatusChartData()}
-              isLoading={loading.charts}
-              className="dashboard-chart-narrow"
-            />
+            <Can permission="analytics.view">
+              <WeeklyTaskChart
+                data={getWeeklyTaskData()}
+                isLoading={loading.charts}
+                className="dashboard-chart-wide"
+              />
+            </Can>
+            <Can permission="report.task">
+              <TaskStatusChart
+                data={getTaskStatusChartData()}
+                isLoading={loading.charts}
+                className="dashboard-chart-narrow"
+              />
+            </Can>
           </div>
           <div className="dashboard-charts-row">
-            <TeamContributionChart
-              data={getTeamContributionData()}
-              isLoading={loading.charts}
-              className="dashboard-chart-full"
-            />
+            <Can permission="analytics.view">
+              <TeamContributionChart
+                data={getTeamContributionData()}
+                isLoading={loading.charts}
+                className="dashboard-chart-full"
+              />
+            </Can>
           </div>
         </div>
       </Can>

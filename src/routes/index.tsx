@@ -174,6 +174,14 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: 'projects/create',
+        element: (
+          <SuspenseWrapper routeName="Projects">
+            <ProjectsPage />
+          </SuspenseWrapper>
+        ),
+      },
+      {
         path: 'projects/:id',
         element: (
           <SuspenseWrapper routeName="Project Details">
@@ -184,6 +192,14 @@ export const router = createBrowserRouter([
       // Tasks
       {
         path: 'tasks',
+        element: (
+          <SuspenseWrapper routeName="Tasks">
+            <TasksPage />
+          </SuspenseWrapper>
+        ),
+      },
+      {
+        path: 'tasks/create',
         element: (
           <SuspenseWrapper routeName="Tasks">
             <TasksPage />
@@ -208,6 +224,14 @@ export const router = createBrowserRouter([
         ),
       },
       {
+        path: 'invoices/new',
+        element: (
+          <SuspenseWrapper routeName="Invoices">
+            <InvoicesPage />
+          </SuspenseWrapper>
+        ),
+      },
+      {
         path: 'invoices/:id',
         element: (
           <SuspenseWrapper routeName="Invoice Details">
@@ -218,6 +242,14 @@ export const router = createBrowserRouter([
       // Leads
       {
         path: 'leads',
+        element: (
+          <SuspenseWrapper routeName="Leads">
+            <LeadsPage />
+          </SuspenseWrapper>
+        ),
+      },
+      {
+        path: 'leads/new',
         element: (
           <SuspenseWrapper routeName="Leads">
             <LeadsPage />
@@ -236,11 +268,17 @@ export const router = createBrowserRouter([
       {
         path: 'team',
         element: (
-          <RouteGuard permission="user.view">
-            <SuspenseWrapper routeName="Team">
-              <TeamPage />
-            </SuspenseWrapper>
-          </RouteGuard>
+          <SuspenseWrapper routeName="Team">
+            <TeamPage />
+          </SuspenseWrapper>
+        ),
+      },
+      {
+        path: 'team/invite',
+        element: (
+          <SuspenseWrapper routeName="Team">
+            <TeamPage />
+          </SuspenseWrapper>
         ),
       },
       {

@@ -23,6 +23,7 @@ import { useWorkspace } from '@/contexts/WorkspaceContext';
 import { PageLoadingFallback } from '@/components/common/LoadingFallback';
 import { storageService } from '@/services/storage.service';
 import { useAppInitialization } from '@/hooks/useAppInitialization';
+import { FloatingActionMenu } from '@/components/common/GlobalFAB/FloatingActionMenu';
 
 interface WorkspaceLayoutProps {
   children?: React.ReactNode;
@@ -226,6 +227,9 @@ export function WorkspaceLayout({ children }: WorkspaceLayoutProps): React.JSX.E
         <main className="page-content">
           {children || <Outlet />}
         </main>
+
+        {/* Global Floating Action Button */}
+        <FloatingActionMenu />
       </div>
     </div>
   );
