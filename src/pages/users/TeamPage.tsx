@@ -68,6 +68,14 @@ export const TeamPage: React.FC = () => {
 
   // Modal state
   const [showInviteModal, setShowInviteModal] = useState(false);
+
+  // Check for invite route
+  useEffect(() => {
+    if (window.location.pathname.endsWith('/invite')) {
+      setShowInviteModal(true);
+    }
+  }, []);
+
   const [roleChangeUser, setRoleChangeUser] = useState<UserWithRole | null>(null);
   const [removingUser, setRemovingUser] = useState<User | null>(null);
   const [togglingUser, setTogglingUser] = useState<User | null>(null);

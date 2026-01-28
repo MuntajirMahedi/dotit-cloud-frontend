@@ -188,6 +188,11 @@ export const LeadsPage: React.FC = () => {
       // search: search || '', // Handled by debouncedSearch effect
     }));
     setSearchInput(search || '');
+
+    // Check for create route
+    if (window.location.pathname.endsWith('/new')) {
+      setShowCreateModal(true);
+    }
   }, [searchParams]);
 
   /**

@@ -181,6 +181,11 @@ export const ProjectsPage: React.FC = () => {
       search: search || '',
     }));
     setSearchInput(search || '');
+
+    // Check for create route
+    if (window.location.pathname.endsWith('/create')) {
+      setShowCreateModal(true);
+    }
   }, [searchParams]);
 
   /**
