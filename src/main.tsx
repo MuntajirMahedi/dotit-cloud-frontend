@@ -21,11 +21,11 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./styles/main.scss";
 
 // ✅ EmailJS init
-import emailjs from "@emailjs/browser";
+// import emailjs from "@emailjs/browser";
 
 // 🔑 EmailJS Public Key (Dashboard → Account → General)
 // emailjs.init("iDIixGPYkDCN0JAUS");
-emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
+// emailjs.init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
 
 
 
