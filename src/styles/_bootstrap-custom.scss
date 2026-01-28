@@ -82,6 +82,25 @@
     border-radius: v.$border-radius-2xl;
 }
 
+// Dark Mode Override - Strict Deep Navy/Black
+:root[data-theme="dark"] .modal-content {
+    background: #020617;
+    border: 1px solid #0F172A;
+    color: #E5E7EB;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+
+    .modal-header,
+    .modal-footer {
+        border-color: #0F172A;
+        background: transparent;
+    }
+
+    .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+}
+
+
 // -----------------------------------------------------------------------------
 // Dropdown Enhancements
 // -----------------------------------------------------------------------------

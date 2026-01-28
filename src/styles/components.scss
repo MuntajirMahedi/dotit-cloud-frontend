@@ -104,14 +104,15 @@
 
 .btn-primary-custom {
   @include button-base;
-  background: #6366f1;
-  color: $white;
-  border: none;
+  background: var(--brand-avatar-bg);
+  color: var(--brand-avatar-text);
+  border: 1px solid transparent;
 
   &:hover:not(:disabled) {
-    background: #4f46e5;
+    background: var(--brand-avatar-bg);
+    opacity: 0.9;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   }
 
   &:active:not(:disabled) {
@@ -121,14 +122,14 @@
 
 .btn-secondary-custom {
   @include button-base;
-  background: #8b5cf6;
-  color: $white;
-  border: none;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
 
   &:hover:not(:disabled) {
-    background: #7c3aed;
+    background: var(--color-surface-hover);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);
+    box-shadow: var(--shadow-sm);
   }
 }
 
@@ -157,24 +158,25 @@
 .btn-outline-custom {
   @include button-base;
   background: transparent;
-  color: #6366f1;
-  border: 1px solid #e5e7eb;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
 
   &:hover:not(:disabled) {
-    background: #6366f1;
-    color: $white;
-    border-color: #6366f1;
+    background: var(--color-text-primary);
+    color: var(--color-surface);
+    border-color: var(--color-text-primary);
   }
 }
 
 .btn-gradient {
   @include button-base;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: $white;
+  background: var(--brand-avatar-bg);
+  color: var(--brand-avatar-text);
   border: none;
 
   &:hover:not(:disabled) {
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    opacity: 0.9;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
     transform: translateY(-1px);
   }
 }
@@ -261,10 +263,10 @@
 }
 
 .card-title-gradient {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-text-primary);
+  background: none;
+  -webkit-text-fill-color: initial;
+  background-clip: border-box;
 }
 
 // -----------------------------------------------------------------------------
@@ -279,11 +281,8 @@
   @include input-base;
 
   &:focus {
-    border-color: transparent;
-    background: linear-gradient($white, $white) padding-box,
-      $gradient-full border-box;
-    border: 2px solid transparent;
-    box-shadow: 0 0 20px rgba($purple-accent, 0.2);
+    border-color: var(--color-text-primary);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
   }
 }
 
@@ -325,8 +324,8 @@
   width: 40px;
   height: 40px;
   border-radius: $border-radius-full;
-  background: $gradient-primary;
-  color: $white;
+  background: var(--brand-avatar-bg);
+  color: var(--brand-avatar-text);
   font-weight: $font-weight-medium;
   font-size: $font-size-sm;
   overflow: hidden;
@@ -339,7 +338,7 @@
   }
 
   &:hover {
-    box-shadow: 0 0 15px rgba($purple-accent, 0.4);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
     transform: scale(1.05);
   }
 }
@@ -377,7 +376,7 @@
     &:hover {
       transform: scale(1.15);
       z-index: 1;
-      box-shadow: 0 0 15px rgba($purple-accent, 0.5);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
     }
   }
 }
@@ -438,9 +437,9 @@
 
 .badge-primary {
   // Owner / Qualified
-  background: rgba(139, 92, 246, 0.15); // Purple Accent
-  color: #8b5cf6;
-  border: 1px solid rgba(139, 92, 246, 0.3);
+  background: var(--brand-avatar-bg);
+  color: var(--brand-avatar-text);
+  border: 1px solid transparent;
 }
 
 .badge-success {
@@ -555,8 +554,8 @@
     height: 80px;
     margin-bottom: $spacer-4;
     border-radius: $border-radius-full;
-    background: linear-gradient(135deg, rgba($purple-accent, 0.1), rgba($primary-blue, 0.1));
-    color: $purple-accent;
+    background: var(--color-surface-hover);
+    color: var(--color-text-primary);
   }
 
   .empty-state-title {
@@ -583,8 +582,8 @@
     width: 24px;
     height: 24px;
     border: 2px solid transparent;
-    border-top-color: $primary-blue;
-    border-right-color: $purple-accent;
+    border-top-color: var(--color-text-primary);
+    border-right-color: var(--color-text-secondary);
     border-radius: $border-radius-full;
     animation: spin 0.8s linear infinite;
   }
@@ -788,7 +787,7 @@
   background: rgba($white, 0.95);
   backdrop-filter: blur(20px);
   border-radius: $border-radius-lg;
-  box-shadow: $shadow-lg, 0 0 20px rgba($purple-accent, 0.1);
+  box-shadow: $shadow-lg;
   min-width: 300px;
   max-width: 400px;
   animation: toast-slide-in 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
